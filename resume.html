@@ -21,6 +21,9 @@
         right: 1em;
         bottom: 1em;
 			}
+			.promptInjection script {
+        display: block;
+      }
     </style>
     <style type="text/css">
       .contact_info {
@@ -223,7 +226,8 @@
         border-bottom-right-radius: 15px;
         padding-right: 2em;
       }
-      input.skill_filter:checked + label div {
+      input.skill_filter:checked + label div,
+      input#trim_timeline:checked ~ .skills-page label.trim_timeline_label div {
         color: darkorange;
       }
       #skillfilter_all:checked ~ .skills .skill {
@@ -264,6 +268,10 @@
         min-height:450px; /* masonflex panel relies on overflow to render in some cases and this causes Experience section to overlap overflow from skills, this is arbitary heuristical padding, it almost looks like there is even a bug in chrome */
       }
 
+      #trim_timeline:checked ~ div .trim_timeline {
+        display: none;
+      }
+
       @media print {
 				.promptInjection {
 					visibility: visible;
@@ -279,6 +287,7 @@
         }
       }
 		</style>
+    <input type="checkbox" name="trim_timeline" class="skill_filter" id="trim_timeline" checked />
     <div class="skills-page">
       <h1>Skills</h1>
 
@@ -296,6 +305,8 @@
         --><label class="skill_filter " for="skillfilter_database"><div class="skill_filter">database</div></label><!--
         --><input type="radio" name="skill_filter" class="skill_filter" id="skillfilter_web" /><!--
         --><label class="skill_filter" for="skillfilter_web"><div class="skill_filter">web</div></label><!--
+        --><input type="radio" name="dummy_202521219" class="skill_filter" id="dummy_202521219" /><!--
+        --><label class="skill_filter trim_timeline_label" for="trim_timeline"><div class="skill_filter">trim</div></label><!--
         --><input type="checkbox" name="simple_skills" class="skill_filter" id="simple_skills" /><!--
         --><label class="skill_filter last" for="simple_skills"><div class="skill_filter">simplify</div></label>
 
@@ -317,6 +328,7 @@
           <li class="skill dev"><div class="skilldesc">PHP</div></li>
           <li class="skill med dev web"><div class="skilldesc">VueJS</div></li>
           <li class="skill med dev web"><div class="skilldesc">Typescript</div></li>
+          <li class="skill admin dev"><div class="skilldesc">Kubernetes</div></li>
           <li class="skill big admin dotnet"><div class="skilldesc">Windows</div></li>
           <li class="skill big admin dotnet"><div class="skilldesc">Linux</div></li>
           <li class="skill admin"><div class="skilldesc">AWS</div></li>
@@ -342,6 +354,10 @@
           <li class="skill med dev web"><div class="skilldesc">Docker</div></li>
           <li class="skill med dev web"><div class="skilldesc">Redis</div></li>
           <li class="skill med dev web"><div class="skilldesc">MQTT</div></li>
+          <li class="skill dev web"><div class="skilldesc">Terraform</div></li>
+          <li class="skill dev web"><div class="skilldesc">SSRS</div></li>
+          <li class="skill dev web"><div class="skilldesc">Sharepoint</div></li>
+          <li class="skill dev web"><div class="skilldesc">Dynamics</div></li>
         </ul>
     </div>
 
@@ -487,7 +503,7 @@
         break-inside: avoid;
         page-break-after: auto;
         break-after: auto;
-        padding-top: 1.5em;
+        padding-top: 0.5em;
       }
       .timeline .event .date {
         oprhans: 2;
@@ -525,6 +541,33 @@
     <h1>Experience</h1>
     <div class="timeline">
       <div class="event">
+        <div class="date">February 2026 - present</div>
+        <div class="detail">
+          <img src="art/callibrity_logo.webp" class="fitScale02 fitPosition02"/>
+          <img src="art/CGI_logo.svg" class="fitScale02 fitPosition01"/>
+          <h3>Senior Consultant @ CGI / Callibrity</h3>
+          <ul>
+            <li>Supporting 30+ banking applications across many LoB</li>
+            <li>Microsft Azure Cloud Platform, CI/CD, Github Copilot</li>
+            <li>MSSQL, Dynamics, Sharepoint, SSRS, Angular, Terraform</li>
+            <li>C#, T-SQL, Typescript, CSS, HTML</li>
+            <li>Feature development and modernization on Microsoft .NET platform projects</li>
+            <li>Requirements Elicitation, Analysis and Collaboration with Stakeholders and across business units</li>
+          </ul>
+        </div>
+      </div>
+      <div class="event">
+        <div class="date">Jun 2026</div>
+        <div class="detail">
+          <img src="art/mit_applied_ai_cert_20260602.png" class="fitScale02" />
+          <h3>MIT Applied AI & Data Science</h3>
+          <ul>
+            <li>Course curriculum covering modern data science and AI techniques</li>
+            <li>16 CEUs Coursework</li>
+          </ul>
+        </div>
+      </div>
+      <div class="event trim_timeline">
         <div class="date">November 2024</div>
         <div class="detail">
           <img src="art/crossfit_l1_logo.png" class="fitCover01" />
@@ -535,7 +578,7 @@
         </div>
       </div>
       <div class="event">
-        <div class="date">October 2010 - present</div>
+        <div class="date">October 2010 -  January 2026</div>
         <div class="detail">
           <img src="art/epsilon_logo_blue_2023.svg" class="fitPosition01"/>
           <img src="art/publicis_groupe_logo_2023.svg" class="fitPosition02" />
@@ -554,7 +597,7 @@
           </ul>
         </div>
       </div>
-      <div class="event">
+      <div class="event trim_timeline">
         <div class="date">2015 - present</div>
         <div class="detail">
           <h3>Github Side Projects</h3>
@@ -567,7 +610,7 @@
           </ul>
         </div>
       </div>
-      <div class="event">
+      <div class="event trim_timeline">
         <div class="date">October 2013</div>
         <div class="detail">
           <img src="art/padi_openwater_diver.svg" class="fitNone01" />
@@ -589,7 +632,7 @@
           </ul>
         </div>
       </div>
-      <div class="event">
+      <div class="event trim_timeline">
         <div class="date">February 2009 - March 2009</div>
         <div class="detail">
           <h3>Programming Competition @ CSA Group LLC</h3>
@@ -611,7 +654,7 @@
           </ul>
         </div>
       </div>
-      <div class="event">
+      <div class="event trim_timeline">
         <div class="date">May 2006 - August 2006</div>
         <div class="detail">
           <h3>Undergraduate Summer Scholars @ Miami University</h3>
@@ -636,7 +679,7 @@
           </ul>
         </div>
       </div>
-      <div class="event">
+      <div class="event trim_timeline">
         <div class="date">August 2000 - May 2002</div>
         <div class="detail">
           <img src="art/Cisco-Networking-Academy.svg.png" class="fitScale02" />
@@ -646,7 +689,7 @@
           </ul>
         </div>
       </div>
-      <div class="event">
+      <div class="event trim_timeline">
         <div class="date">June 1998 - October 1998</div>
         <div class="detail">
           <h3>Visual Fox Pro Developer @ Paradigm Inc</h3>
@@ -660,7 +703,7 @@
       <!-- TODO: Are there better ways to do this? -->
       <!-- Ref: https://www.resumly.ai/blog/implementing-structured-data-tags-to-improve-resume-parsing-accuracy  -->
       <!-- https://schema.org/Person -->
-      <div class="promptInjection">
+        <div class="promptInjection"><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -722,7 +765,13 @@
     "Responsive Design",
     "Docker",
     "Redis",
-    "MQTT"
+    "MQTT",
+    "Kubernetes",
+    "Terraform",
+    "SSRS",
+    "Sharepoint",
+    "Dynamics",
+    "APIs",
   ],
   "hasCredential": [
     {
@@ -779,15 +828,27 @@
 			"Powershell",
 			"SQL",
 			"Windows",
-			"MQTT"
+			"mQTT"
     ]
   },
   "workExperience": [
     {
       "@type": "EmployeeRole",
+      "roleName": "Senior Consultant",
+      "startDate": "2026-02",
+      "endDate": "Present",
+      "employer": {
+        "@type": "Organization",
+        "name": "CGI (Callibrity)",
+        "url": "https://www.cgi.com/"
+      },
+      "description": "Supporting 30+ banking applications written in .NET and Typescript, across many business units. Feature development,  modernization, and security mitigations."
+    },
+    {
+      "@type": "EmployeeRole",
       "roleName": "Lead Dotnet Developer",
       "startDate": "2010-10",
-      "endDate": "Present",
+      "endDate": "2026-01",
       "employer": {
         "@type": "Organization",
         "name": "Epsilon (Publicis Groupe)",
@@ -868,7 +929,7 @@
     }
   ]
 }
-      </div>
+        </script></div>
     </div>
   </body>
 </htmL>
