@@ -1,0 +1,45 @@
+/* Letter size and margins are generated from the profile in the HTML head. */
+@media print {
+  .resume-document { background: #fff; color: #111; font-size: var(--resume-print-size, 11pt); line-height: 1.3; }
+  .resume-toolbar, .resume-footer, .resume-skip-link, .resume-filter, .resume-filter-label { display: none !important; }
+  .resume-sheet { max-width: none; padding: 0; margin: 0; border: 0; box-shadow: none; }
+  .resume-header { padding-bottom: 9pt; }
+  .resume-header h1 { font-size: 26pt; }
+  .resume-headline { font-size: 11pt; margin: 5pt 0 7pt; }
+  .resume-contact { font-size: 9pt; gap: 3pt 12pt; }
+  .resume-document a { color: inherit; text-decoration: none; }
+  .resume-section { margin-top: 12pt; }
+  .resume-section h2 { font-size: 10pt; margin: 0 0 6pt; padding-bottom: 3pt; color: #153d56; }
+  .resume-summary { font-size: inherit; line-height: inherit; }
+  .resume-section p { margin: 4pt 0; }
+  .resume-entry + .resume-entry { margin-top: 10pt; }
+  .resume-entry-header { display: flex; flex-direction: row; gap: 6pt; }
+  .resume-entry h3 { font-size: 11pt; }
+  .resume-entry .resume-role { margin-top: 1pt; }
+  .resume-entry .resume-date, .resume-entry .resume-note, .resume-scope, .resume-skill-note { font-size: 9pt; color: #333; }
+  .resume-bullets { margin: 4pt 0; padding-left: 12pt; }
+  .resume-bullets li { margin: 3pt 0; padding-left: 1pt; }
+  .resume-responsibilities { color: #222; }
+  .resume-skill-list { display: block; margin: 0; font-size: 10pt; }
+  /* Printing always includes every selected skill, regardless of screen filter. */
+  .resume-document .resume-skills .resume-skill-list .resume-skill { display: inline !important; border: 0; padding: 0; }
+  .resume-skill:not(:last-child)::after { content: ' · '; color: #555; }
+  .resume-skill-note { display: inline; }
+  .resume-skill-note::before { content: ' — '; }
+  .resume-entry { break-inside: avoid; page-break-inside: avoid; }
+  /* A long career entry may span pages, but each individual bullet stays whole. */
+  .resume-entry-long { break-inside: auto; page-break-inside: auto; }
+  .resume-entry-header, .resume-section h2, .resume-entry h3 { break-after: avoid; page-break-after: avoid; break-inside: avoid; }
+  .resume-entry-header + .resume-note { break-after: avoid; }
+  .resume-bullets li, .resume-contact, .resume-skills { break-inside: avoid; page-break-inside: avoid; }
+  .resume-document p, .resume-document li { orphans: 3; widows: 3; }
+  .resume-page-break { break-before: page; page-break-before: always; }
+  /* Only the active resume panel participates in the printed document. */
+  body:has(> main.resume-host:target) { display: block; overflow: visible; }
+  body:has(> main.resume-host:target) > :not(main.resume-host:target) { display: none !important; }
+  body > main.resume-host:target { display: block; max-height: none; max-width: none; width: auto; margin: 0; padding: 0; overflow: visible; break-inside: auto; break-after: auto; }
+  .resume-embedded { margin: 0; }
+  .resume-embedded .resume-sheet { padding: 0; }
+  .resume-cover + .resume-embedded { margin: 0; }
+  .resume-cover { break-inside: avoid; break-after: page; margin: 0; padding: 0; }
+}

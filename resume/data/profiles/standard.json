@@ -1,0 +1,29 @@
+{
+  "$schema": "../profile.schema.json",
+  "id": "standard",
+  "name": "Standard professional resume",
+  "template": "standard",
+  "summaryVariant": null,
+  "content": {
+    "employment": ["employment-callibrity-cgi", "employment-epsilon", "employment-standard-register", "employment-intelligrated"],
+    "engagements": [],
+    "accomplishments": ["accomplishment-platform-scale", "accomplishment-rules-engine", "accomplishment-linq-provider", "accomplishment-deployment", "accomplishment-monitoring", "accomplishment-gateway", "accomplishment-mqtt-upstream", "accomplishment-mentoring"],
+    "projects": ["project-mqtt-contributions"],
+    "skills": ["skill-csharp", "skill-dotnet", "skill-powershell", "skill-sql", "skill-oracle", "skill-sql-server", "skill-typescript", "skill-javascript", "skill-python", "skill-architecture", "skill-distributed-systems", "skill-performance", "skill-observability", "skill-deployment", "skill-rest", "skill-integrations", "skill-technical-leadership", "skill-mentoring", "skill-windows-server", "skill-azure", "skill-codex", "skill-gemini"],
+    "education": ["education-miami-cs"],
+    "credentials": ["credential-mit-ai"],
+    "industries": [],
+    "additional": []
+  },
+  "wording": { "summaries": {}, "accomplishments": {} },
+  "presentation": {
+    "sectionOrder": ["summary", "skills", "employment", "projects", "education", "credentials"],
+    "emphasizedSkills": ["skill-csharp", "skill-dotnet", "skill-architecture", "skill-performance"],
+    "pageSize": "letter",
+    "targetPages": 2,
+    "fontFamily": "Arial",
+    "fontSizePt": 11,
+    "marginInches": 0.6,
+    "pageBreakBefore": []
+  }
+}

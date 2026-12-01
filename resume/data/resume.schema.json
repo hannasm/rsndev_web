@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical resume",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "person", "organizations", "employment", "engagements", "accomplishments", "projects", "skills", "education", "credentials", "industries", "additional"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "person": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "headline", "location", "email", "telephone", "website", "links", "summary", "summaryVariants"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" }, "headline": { "$ref": "#/$defs/text" },
+        "location": { "$ref": "#/$defs/text" }, "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+        "telephone": { "type": "string", "pattern": "^\\+[0-9 -]+$" }, "website": { "$ref": "#/$defs/url" },
+        "summary": { "$ref": "#/$defs/text" }, "summaryVariants": { "$ref": "#/$defs/variants" },
+        "links": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["label", "url"], "properties": { "label": { "$ref": "#/$defs/text" }, "url": { "$ref": "#/$defs/url" } } } }
+      }
+    },
+    "organizations": { "type": "array", "items": { "$ref": "#/$defs/organization" } },
+    "employment": { "type": "array", "items": { "$ref": "#/$defs/employment" } },
+    "engagements": { "type": "array", "items": { "$ref": "#/$defs/engagement" } },
+    "accomplishments": { "type": "array", "items": { "$ref": "#/$defs/accomplishment" } },
+    "projects": { "type": "array", "items": { "$ref": "#/$defs/project" } },
+    "skills": { "type": "array", "items": { "$ref": "#/$defs/skill" } },
+    "education": { "type": "array", "items": { "$ref": "#/$defs/education" } },
+    "credentials": { "type": "array", "items": { "$ref": "#/$defs/credential" } },
+    "industries": { "type": "array", "items": { "$ref": "#/$defs/industry" } },
+    "additional": { "type": "array", "items": { "$ref": "#/$defs/additional" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+    "ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "texts": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$" },
+    "nullableDate": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+    "variants": { "type": "object", "propertyNames": { "$ref": "#/$defs/id" }, "additionalProperties": { "$ref": "#/$defs/text" } },
+    "entity": {
+      "type": "object", "required": ["id", "publication", "sources"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "publication": { "enum": ["ready", "review", "excluded"] },
+        "sources": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["existing-resume", "user-brief", "user-correction", "certificate"] } }
+      }
+    },
+    "associations": {
+      "type": "object",
+      "properties": {
+        "employmentIds": { "$ref": "#/$defs/ids" }, "engagementIds": { "$ref": "#/$defs/ids" },
+        "projectIds": { "$ref": "#/$defs/ids" }, "skillIds": { "$ref": "#/$defs/ids" },
+        "credentialIds": { "$ref": "#/$defs/ids" }, "educationIds": { "$ref": "#/$defs/ids" },
+        "industryIds": { "$ref": "#/$defs/ids" }
+      }
+    },
+    "dates": {
+      "type": "object", "additionalProperties": false, "required": ["start", "end", "state"],
+      "properties": {
+        "start": { "$ref": "#/$defs/nullableDate" }, "end": { "$ref": "#/$defs/nullableDate" },
+        "state": { "enum": ["ongoing", "completed", "unknown"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "state": { "const": "ongoing" } } }, "then": { "properties": { "end": { "type": "null" } } } },
+        { "if": { "properties": { "state": { "const": "completed" } } }, "then": { "properties": { "end": { "$ref": "#/$defs/date" } } } }
+      ]
+    },
+    "organization": {
+      "allOf": [{ "$ref": "#/$defs/entity" }], "unevaluatedProperties": false, "required": ["name"],
+      "properties": { "name": { "$ref": "#/$defs/text" }, "url": { "$ref": "#/$defs/url" } }
+    },
+    "employment": {
+      "allOf": [{ "$ref": "#/$defs/entity" }], "unevaluatedProperties": false,
+      "required": ["organizationId", "title", "dates", "transitions", "summary", "responsibilities", "technicalScope"],
+      "properties": {
+        "organizationId": { "$ref": "#/$defs/id" }, "title": { "$ref": "#/$defs/text" }, "dates": { "$ref": "#/$defs/dates" },
+        "summary": { "$ref": "#/$defs/text" }, "summaryVariants": { "$ref": "#/$defs/variants" },
+        "responsibilities": { "$ref": "#/$defs/texts" }, "technicalScope": { "$ref": "#/$defs/text" },
+        "transitions": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["type", "date", "organizationId"],
+            "properties": { "type": { "enum": ["acquisition", "rename"] }, "date": { "$ref": "#/$defs/date" }, "organizationId": { "$ref": "#/$defs/id" } }
+          }
+        }
+      }
+    },
+    "engagement": {
+      "allOf": [{ "$ref": "#/$defs/entity" }, { "$ref": "#/$defs/associations" }], "unevaluatedProperties": false,
+      "required": ["employmentId", "name", "nameKind", "client", "role", "dates", "summary", "businessContext", "responsibilities", "disclosure"],
+      "properties": {
+        "employmentId": { "$ref": "#/$defs/id" }, "name": { "$ref": "#/$defs/text" },
+        "nameKind": { "enum": ["formal", "descriptive"] }, "client": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+        "role": { "$ref": "#/$defs/text" }, "dates": { "$ref": "#/$defs/dates" },
+        "summary": { "$ref": "#/$defs/text" }, "summaryVariants": { "$ref": "#/$defs/variants" },
+        "businessContext": { "$ref": "#/$defs/text" }, "responsibilities": { "$ref": "#/$defs/texts" }, "disclosure": { "$ref": "#/$defs/text" }
+      }
+    },
+    "accomplishment": {
+      "allOf": [{ "$ref": "#/$defs/entity" }, { "$ref": "#/$defs/associations" }], "unevaluatedProperties": false,
+      "required": ["statement", "employmentIds", "engagementIds", "projectIds", "skillIds"],
+      "properties": { "statement": { "$ref": "#/$defs/text" }, "variants": { "$ref": "#/$defs/variants" } }
+    },
+    "project": {
+      "allOf": [{ "$ref": "#/$defs/entity" }, { "$ref": "#/$defs/associations" }], "unevaluatedProperties": false,
+      "required": ["name", "description", "employmentIds", "engagementIds"],
+      "properties": { "name": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" }, "url": { "$ref": "#/$defs/url" }, "dates": { "$ref": "#/$defs/dates" } }
+    },
+    "skill": {
+      "allOf": [{ "$ref": "#/$defs/entity" }, { "$ref": "#/$defs/associations" }], "unevaluatedProperties": false,
+      "required": ["name", "categories", "contexts"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" },
+        "categories": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["language", "development", "operations", "framework", "web", "database", "environment", "integration", "discipline", "professional", "cloud", "tool", "application", "industry", "natural-language"] } },
+        "contexts": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["hands-on", "operations", "integration-support", "coursework", "historical", "familiarity", "unspecified"] } },
+        "tags": { "$ref": "#/$defs/ids" }, "lastUsed": { "$ref": "#/$defs/date" },
+        "assessment": {
+          "type": "object", "additionalProperties": false, "required": ["asOf", "basis"],
+          "properties": {
+            "asOf": { "$ref": "#/$defs/date" }, "basis": { "$ref": "#/$defs/text" },
+            "level": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Proficiency scale: 1 Beginner, 2 Experienced, 3 Advanced, 4 Expert. Assessed independently of years." },
+            "experience": {
+              "type": "object", "additionalProperties": false, "required": ["years", "approximate", "scope"],
+              "properties": { "years": { "type": "number", "minimum": 0 }, "approximate": { "type": "boolean" }, "scope": { "enum": ["overall", "recent-hands-on"] } }
+            }
+          }
+        },
+        "experiencePeriods": { "type": "array", "items": { "$ref": "#/$defs/dates" } }
+      }
+    },
+    "education": {
+      "allOf": [{ "$ref": "#/$defs/entity" }], "unevaluatedProperties": false,
+      "required": ["institution", "degree", "field", "completionDate", "coursework"],
+      "properties": {
+        "institution": { "$ref": "#/$defs/text" }, "degree": { "$ref": "#/$defs/text" }, "field": { "$ref": "#/$defs/text" },
+        "startDate": { "$ref": "#/$defs/date" }, "completionDate": { "$ref": "#/$defs/date" }, "coursework": { "$ref": "#/$defs/texts" }
+      }
+    },
+    "credential": {
+      "allOf": [{ "$ref": "#/$defs/entity" }], "unevaluatedProperties": false,
+      "required": ["name", "issuer", "type", "description"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" }, "issuer": { "$ref": "#/$defs/text" },
+        "type": { "enum": ["certification", "course-completion", "coursework", "training"] }, "description": { "$ref": "#/$defs/text" },
+        "startDate": { "$ref": "#/$defs/date" }, "completionDate": { "$ref": "#/$defs/date" },
+        "issuedDate": { "$ref": "#/$defs/date" }, "receivedDate": { "$ref": "#/$defs/date" }, "ceu": { "type": "number", "minimum": 0 }
+      }
+    },
+    "industry": {
+      "allOf": [{ "$ref": "#/$defs/entity" }, { "$ref": "#/$defs/associations" }], "unevaluatedProperties": false,
+      "required": ["name"], "properties": { "name": { "$ref": "#/$defs/text" }, "assessment": { "$ref": "#/$defs/skill/properties/assessment" } }
+    },
+    "additional": {
+      "allOf": [{ "$ref": "#/$defs/entity" }, { "$ref": "#/$defs/associations" }], "unevaluatedProperties": false,
+      "required": ["type", "name", "description"],
+      "properties": {
+        "type": { "enum": ["award", "research", "publication", "presentation", "volunteering", "interest", "contribution"] },
+        "name": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" }, "url": { "$ref": "#/$defs/url" }, "dates": { "$ref": "#/$defs/dates" }
+      }
+    }
+  }
+}

@@ -4,6 +4,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, target-densityDpi=device-dpi" />
     <meta name="description" content="Resonance Development" />
     <script src="imports.js"></script>
+    <link rel="stylesheet" href="resume/resume-standard.css" />
+    <link rel="stylesheet" href="resume/resume-print.css" media="print" />
+    <noscript><link rel="stylesheet" href="content.css" /><link rel="stylesheet" href="menu.css" /></noscript>
+    <script src="resume/resume-downloads.js" defer></script>
+    <script src="resume/resume-host.js"></script>
     <title>RSNDEV Test</title>
   </head>
   <body>
@@ -16,25 +21,21 @@
 		<main class="page" id="gymTv">
 			<link rel="prefetch" href="gym_tv.html" type="text/html" class="demand" />
 		</main>
-		<main class="page" id="resume">
-			<link rel="prefetch" href="resume.html" type="text/html" class="demand" />
-			<link rel="prefetch" href="resume_config.html" type="text/html" class="demand" />
-		</main>
+		<main class="page resume-host" id="resume">
+      <link rel="prefetch" href="resume.html" type="text/html" class="demand" />
+      <noscript><p class="resume-fallback-link"><a href="resume.html">Open resume / print view</a></p></noscript>
+    </main>
     <main class="page" id="charades">
       <link rel="prefect" href="charades/index.html" type="text/html" class="demand" />
     </main>
-		<main class="page" id="resume_cover">
-			<link rel="prefetch" href="cover.html" type="text/html" class="demand" />
-			<link rel="prefetch" href="resume.html" type="text/html" class="demand" />
-			<link rel="prefetch" href="display_resume_config.html" type="text/html" class="demand" />
-			<link rel="prefetch" href="resume_config.html" type="text/html" class="demand" />
-		</main>
-		<main class="page" id="resume_cover_no_config">
-			<link rel="prefetch" href="cover.html" type="text/html" class="demand" />
-      <div class="page-break-before"></div>
-      <div class="page-break-after"></div>
-			<link rel="prefetch" href="resume.html" type="text/html" class="demand" />
-		</main>
+		<main class="page resume-host" id="resume_cover">
+      <link rel="prefetch" href="resume/resume-cover.html" type="text/html" class="demand" />
+      <noscript><p class="resume-fallback-link"><a href="resume/resume-cover.html">Open resume / print view</a></p></noscript>
+    </main>
+		<main class="page resume-host" id="resume_cover_no_config">
+      <link rel="prefetch" href="resume/resume-cover.html" type="text/html" class="demand" />
+      <noscript><p class="resume-fallback-link"><a href="resume/resume-cover.html">Open resume / print view</a></p></noscript>
+    </main>
 		<main class="page" id="invoice">
 			<link rel="prefetch" href="invoice.html" type="text/html" class="demand" />
 		</main>
@@ -177,8 +178,8 @@
 						document.body.className = document.body.className.replace('loading', '').replace('kf1', '').replace('kf2','');
 					}
 				};
-        var showdownConverter = new showdown.Converter();
-        showdownConverter.setFlavor('github');
+        var showdownConverter = window.showdown ? new showdown.Converter() : null;
+        if (showdownConverter) { showdownConverter.setFlavor('github'); }
 
         var mdRewriteUrl = function(baseUri, oldUrl, path) {
             var oldBase = baseUri.substring(0, baseUri.lastIndexOf('/'));
@@ -212,7 +213,15 @@
           previewFailure: false,
           loadingHtml: '<div class="pending"></div>',
           linkHandler: {
+            'text/html': function(t,c) {
+              if (t.closest('main.resume-host')) {
+                window.ResumeHost.inject(window.DemandJSDemanded, t, c);
+              } else {
+                window.DemandJSDemanded.injectHtml(t, c);
+              }
+            },
             'text/markdown': function(t,c) {
+              if (!showdownConverter) { throw new Error('Markdown converter could not be loaded.'); }
               var href = t.href;
               var path = href.substring(0, href.lastIndexOf('/'));
               var html = showdownConverter.makeHtml(c);

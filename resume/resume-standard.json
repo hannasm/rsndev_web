@@ -1,0 +1,375 @@
+{
+  "version": 1,
+  "profile": "standard",
+  "template": "standard",
+  "person": {
+    "name": "Sean Hanna",
+    "headline": "Software Engineer | Architecture, Systems Engineering \u0026 Technical Leadership",
+    "location": "Cincinnati, Ohio",
+    "email": "hannasm@gmail.com",
+    "telephone": "+1-513-255-5383",
+    "website": "https://rsndev.com/resume",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hannasm"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/sean-hanna-38206111/"
+      }
+    ]
+  },
+  "presentation": {
+    "pageSize": "letter",
+    "targetPages": 2,
+    "fontFamily": "Arial",
+    "fontSizePt": 11,
+    "marginInches": 0.6
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Professional summary",
+      "text": "Hands-on software engineer and technical leader with approximately 20 years of experience, primarily in C# and .NET. Builds and modernizes business-critical systems, solves production performance and reliability problems, and helps engineers work effectively through reusable platforms, mentoring, and practical architectural guidance.",
+      "items": [],
+      "pageBreakBefore": false
+    },
+    {
+      "id": "skills",
+      "title": "Technical strengths",
+      "items": [
+        {
+          "id": "skill-csharp",
+          "name": "C#",
+          "groups": [
+            "development"
+          ],
+          "emphasized": true
+        },
+        {
+          "id": "skill-dotnet",
+          "name": ".NET",
+          "groups": [
+            "development"
+          ],
+          "emphasized": true
+        },
+        {
+          "id": "skill-powershell",
+          "name": "PowerShell",
+          "groups": [
+            "development",
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-sql",
+          "name": "SQL",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-oracle",
+          "name": "Oracle",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-sql-server",
+          "name": "SQL Server",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-typescript",
+          "name": "TypeScript",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-javascript",
+          "name": "JavaScript",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-python",
+          "name": "Python",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false,
+          "description": "AI/data-science and Panda3D game-development coursework."
+        },
+        {
+          "id": "skill-architecture",
+          "name": "Software architecture",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": true
+        },
+        {
+          "id": "skill-distributed-systems",
+          "name": "Distributed systems",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-performance",
+          "name": "Performance engineering",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": true
+        },
+        {
+          "id": "skill-observability",
+          "name": "Observability",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-deployment",
+          "name": "Build and deployment automation",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false,
+          "description": "One-click build and rolling deployment automation with PowerShell."
+        },
+        {
+          "id": "skill-rest",
+          "name": "REST APIs",
+          "groups": [
+            "development",
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-integrations",
+          "name": "Enterprise integrations",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-technical-leadership",
+          "name": "Technical leadership",
+          "groups": [
+            "leadership"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-mentoring",
+          "name": "Technical mentoring",
+          "groups": [
+            "leadership"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-windows-server",
+          "name": "Windows Server",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-azure",
+          "name": "Microsoft Azure",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-codex",
+          "name": "OpenAI Codex",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-gemini",
+          "name": "Google Gemini",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        }
+      ],
+      "pageBreakBefore": false
+    },
+    {
+      "id": "employment",
+      "title": "Experience",
+      "items": [
+        {
+          "id": "employment-callibrity-cgi",
+          "heading": "Callibrity / CGI",
+          "subtitle": "Senior Consultant",
+          "dateLabel": "Feb 2026 – Present",
+          "current": true,
+          "organizationName": "CGI",
+          "notes": [
+            "Callibrity acquired by CGI in Sep 2026."
+          ],
+          "summary": "Feature development, modernization, and enterprise application support for a portfolio of more than 30 banking applications across multiple lines of business.",
+          "responsibilities": [
+            "Elicit and analyze requirements with business and technical stakeholders.",
+            "Collaborate across business units to develop and modernize applications."
+          ],
+          "technicalScope": "Microsoft/.NET applications, web interfaces, SQL Server, Azure, infrastructure as code, and CI/CD.",
+          "accomplishments": []
+        },
+        {
+          "id": "employment-epsilon",
+          "heading": "Epsilon",
+          "subtitle": "Lead Software Engineer",
+          "dateLabel": "Oct 2010 – Jan 2026",
+          "current": false,
+          "organizationName": "Epsilon",
+          "notes": [],
+          "summary": "Developed into broad technical ownership and primary technical escalation for the Walgreens loyalty platform, supporting nationwide retail transactions, points calculation, balances, and redemptions.",
+          "responsibilities": [
+            "Developed and maintained core services, resolved difficult production issues, and helped maintain the platform\u0027s technical integrity.",
+            "Translated business requirements into implementation plans with technical management, business analysts, project managers, QA, DBAs, and other teams.",
+            "Made major technical decisions collaboratively with the technical manager."
+          ],
+          "technicalScope": "Highly concurrent C#/.NET services, Oracle, Windows Server, enterprise service bus integrations, and on-premises and cloud deployments.",
+          "accomplishments": [
+            {
+              "id": "accomplishment-platform-scale",
+              "text": "Helped operate and evolve a business-critical loyalty platform serving approximately 100 million members, processing approximately 20 million API calls per day with peaks around 600 requests per second, and using an approximately 50 TB database."
+            },
+            {
+              "id": "accomplishment-rules-engine",
+              "text": "Independently designed and implemented an immutable, in-memory rules engine with composable pipelines to compare candidate rewards. Trained approximately three developers; the engine was adopted by at least three other client delivery teams on high-profile loyalty projects."
+            },
+            {
+              "id": "accomplishment-linq-provider",
+              "text": "Developed a custom LINQ-to-Oracle provider as a personal project, presented it to leadership, and helped secure adoption for a high-profile client project; trained approximately five or six developers over subsequent years."
+            },
+            {
+              "id": "accomplishment-deployment",
+              "text": "Advocated and implemented one-click PowerShell build and rolling deployment automation for eight applications across approximately 100 bare-metal servers, including 32 production servers; the same approach supported AWS and Azure with minimal changes."
+            },
+            {
+              "id": "accomplishment-monitoring",
+              "text": "Built real-time monitoring with Windows ETW, performance counters, custom services, and dashboards; integrated HdrHistogram.NET to expose performance distributions and guide stability improvements."
+            },
+            {
+              "id": "accomplishment-gateway",
+              "text": "Developed a custom API gateway and performance-aware load-balancing approach that detected backend performance issues and outages and adapted traffic handling as integrations evolved from SOAP toward REST."
+            },
+            {
+              "id": "accomplishment-mentoring",
+              "text": "Provided technical guidance and mentoring to approximately 20 people over time, onboarded developers, and enabled other teams to adopt reusable components."
+            }
+          ]
+        },
+        {
+          "id": "employment-standard-register",
+          "heading": "Standard Register",
+          "subtitle": ".NET Developer",
+          "dateLabel": "Mar 2009 – Aug 2010",
+          "current": false,
+          "organizationName": "Standard Register",
+          "notes": [],
+          "summary": "Built ASP.NET applications for high-volume personalization; collaborated on Exstream integration.",
+          "responsibilities": [],
+          "technicalScope": "C#, .NET, ASP.NET, and web development.",
+          "accomplishments": []
+        },
+        {
+          "id": "employment-intelligrated",
+          "heading": "Intelligrated LLC",
+          "subtitle": "Software Tools Intern",
+          "dateLabel": "May 2003 – Aug 2003",
+          "current": false,
+          "organizationName": "Intelligrated LLC",
+          "notes": [],
+          "summary": "Built internal tools for the software engineering group using C#/.NET and WinForms.",
+          "responsibilities": [
+            "Participated in requirements, design, development, and documentation through a waterfall development process."
+          ],
+          "technicalScope": "C#, .NET Framework 1.1, and WinForms.",
+          "accomplishments": []
+        }
+      ],
+      "pageBreakBefore": false
+    },
+    {
+      "id": "projects",
+      "title": "Projects \u0026 open source",
+      "items": [
+        {
+          "id": "project-mqtt-contributions",
+          "heading": "MQTT.NET open-source contributions",
+          "summary": "Upstream contributions associated with the platform messaging migration.",
+          "accomplishments": [
+            {
+              "id": "accomplishment-mqtt-upstream",
+              "text": "Contributed multiple upstream pull requests to MQTT.NET, including support for live certificate rotation without outages and improved handling of abandoned clients and messages."
+            }
+          ]
+        }
+      ],
+      "pageBreakBefore": false
+    },
+    {
+      "id": "education",
+      "title": "Education",
+      "items": [
+        {
+          "id": "education-miami-cs",
+          "heading": "Bachelor of Science in Computer Science",
+          "subtitle": "Miami University",
+          "dateLabel": "Dec 2008",
+          "summary": "Relevant coursework: Compiler theory, Mathematics."
+        }
+      ],
+      "pageBreakBefore": false
+    },
+    {
+      "id": "credentials",
+      "title": "Training \u0026 credentials",
+      "items": [
+        {
+          "id": "credential-mit-ai",
+          "heading": "Applied AI and Data Science Program",
+          "subtitle": "MIT Professional Education",
+          "summary": "Completed coursework in applied AI and data science, including recent Python experience.",
+          "notes": [
+            "Course completion · 16 CEUs"
+          ],
+          "dateLabel": "Completed Apr 2026",
+          "credentialCategory": "Course completion"
+        }
+      ],
+      "pageBreakBefore": false
+    }
+  ]
+}

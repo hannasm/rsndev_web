@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resume profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "template",
+    "summaryVariant",
+    "content",
+    "wording",
+    "presentation"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "template": {
+      "const": "standard"
+    },
+    "summaryVariant": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "employment",
+        "engagements",
+        "accomplishments",
+        "projects",
+        "skills",
+        "education",
+        "credentials",
+        "industries",
+        "additional"
+      ],
+      "properties": {
+        "employment": {
+          "$ref": "#/$defs/ids"
+        },
+        "engagements": {
+          "$ref": "#/$defs/ids"
+        },
+        "accomplishments": {
+          "$ref": "#/$defs/ids"
+        },
+        "projects": {
+          "$ref": "#/$defs/ids"
+        },
+        "skills": {
+          "$ref": "#/$defs/ids"
+        },
+        "education": {
+          "$ref": "#/$defs/ids"
+        },
+        "credentials": {
+          "$ref": "#/$defs/ids"
+        },
+        "industries": {
+          "$ref": "#/$defs/ids"
+        },
+        "additional": {
+          "$ref": "#/$defs/ids"
+        }
+      }
+    },
+    "wording": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summaries",
+        "accomplishments"
+      ],
+      "properties": {
+        "summaries": {
+          "$ref": "#/$defs/variantSelections"
+        },
+        "accomplishments": {
+          "$ref": "#/$defs/variantSelections"
+        }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sectionOrder",
+        "emphasizedSkills",
+        "pageSize",
+        "targetPages",
+        "fontFamily",
+        "fontSizePt",
+        "marginInches",
+        "pageBreakBefore"
+      ],
+      "properties": {
+        "sectionOrder": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/section"
+          }
+        },
+        "emphasizedSkills": {
+          "$ref": "#/$defs/ids"
+        },
+        "pageSize": {
+          "const": "letter"
+        },
+        "targetPages": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fontFamily": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fontSizePt": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 16
+        },
+        "marginInches": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 1.5
+        },
+        "pageBreakBefore": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/section"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "variantSelections": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "section": {
+      "enum": [
+        "summary",
+        "skills",
+        "employment",
+        "engagements",
+        "accomplishments",
+        "projects",
+        "education",
+        "credentials",
+        "industries",
+        "additional"
+      ]
+    }
+  }
+}

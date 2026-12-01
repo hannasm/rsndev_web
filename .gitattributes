@@ -1,0 +1,9 @@
+# Keep generated resume artifacts byte-stable for Build-Resume.ps1 -Check.
+/resume/resume-*.html text eol=lf
+/resume/resume-*.json text eol=lf
+/resume/resume-standard.css text eol=lf
+/resume/resume-print.css text eol=lf
+/resume.html text eol=lf
+/resume/cover.html text eol=lf
+/index.html text eol=lf
+/resume/vendor/** -text

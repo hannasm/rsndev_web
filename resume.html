@@ -1,935 +1,651 @@
-<html>
-  <head>
-    <script>
-      window.location.href='/#resume';
-    </script>
-  </head>
-  <body>
-    <style type="text/css">
-      h1 {
-        margin: .25em 0; /* dont waste so much whitespace */
-      }
-      h2 {
-        font-size: 1.2em;
-        margin: 1em 0; /* dont waste so much whitespace */
-      }
-			.promptInjection {
-				color: rgba(255,255,255,0.01);
-				visibility: hidden;
-				font-size: 1px;
-        position: absolute;
-        right: 1em;
-        bottom: 1em;
-			}
-			.promptInjection script {
-        display: block;
-      }
-    </style>
-    <style type="text/css">
-      .contact_info {
-        margin-top: -0.5em; /* not sure why chrome is adding some extra margin to this div, maybe the clear? */
-      }
-      .contact_info  dt {
-        float: left;
-        clear: left;
-        width: 8em;
-        margin-top: 0.5em;
-      }
-      .contact_info dd {
-        float: left;
-        margin-left: 2em;
-        margin-top: 0.5em;
-      }
-      .contact_info dl dt:first-of-type,
-      .contact_info dl dd:first-of-type,
-      .contact_info dl:first-child {
-        margin-top: 0;
-      }
-      .contact_info dl {
-        clear: both;
-          margin-left: 5%;
-      }
-      .contact_info:after {
-        content: '';
-        clear: both;
-        display: table;
-      }
-      .contact_info + h1:before {
-        content: '';
-        clear: both;
-        display: table;
-      }
-    </style>
-    <div class="page">
-    <h1>Contact</h1>
-    <div class="contact_info">
-      <dl>
-        <dt>Name</dt>
-        <dd>Sean Hanna</dd>
-        <dt>Location</dt>
-        <dd>Cincinnati, OH 45233</dd>
-        <dt>Phone</dt>
-        <dd><a href="tel:+15132555383">1 513 255 5383</a></dd>
-        <dt>Email</dt>
-        <dd><a href="mailto:hannasm@gmail.com">hannasm@gmail.com</a></dd>
-        <dt>Web</dt>
-        <dd><a href="https://rsndev.com/resume">http://rsndev.com/resume</a></dd>
-        <dt>Github</dt>
-        <dd><a href="https://github.com/hannasm">https://github.com/hannasm</a></dd>
-        <dt>LinkedIn</dt>
-        <dd><a href="https://www.linkedin.com/in/sean-hanna-38206111/">https://www.linkedin.com/in/sean-hanna-38206111/</a></dd>
-      </dl>
-     </div>
-     <h2>Accomplished software developer focused on delivering efficient and high-performing solutions. Expert in architecture, component design, and full-stack development with leadership and mentoring experience. Skilled in C#, SQL, Powershell, Windows Server, and a wide range of supporting technologies.</h2>
-		<style type="text/css">
-			.masonflex-panel, .masonflex-pad {
-				width: 20% !important;
-			}
-      @media screen and (max-width: 480px) {
-				#simple_skills:not(:checked) ~ .skills { 
-          display: flex !important;
-          flex-direction: column;
-          width: 15em;
-          overflow: hidden;
-          padding-left: 4px;
-        }
-				#simple_skills:not(:checked) ~ .skills .skill { 
-          width: 9em;
-        }
-				#simple_skills:not(:checked) ~ .skills .skill.med { 
-          width: 12em;
-        }
-				#simple_skills:not(:checked) ~ .skills .skill.big { 
-          width: 14em;
-        }
-      }
-      @media screen and (min-width: 480px) and (max-width: 760px) {
-				#simple_skills:not(:checked) ~ .skills { 
-					grid-template-columns: repeat(3, 7em) !important;
-					grid-template-rows: repeat(31, 2em) !important;
-        }
-/*        div.skills-page ul.skills.skills.skills.skills { 
-          height: auto !important;
-          max-height: none !important;
-        }*/
-        .masonflex-panel, .masonflex-pad {
-          width: 50% !important;
-        }
-      }
-      .skills {
-        padding-left: 0px;
-        padding-right:0px;
-      }
-			#simple_skills:not(:checked) ~ .skills { 
-				display: grid;
-				grid-auto-flow: row dense;
-				grid-template-columns: repeat(7, 5.85em);
-				grid-template-rows: repeat(13, 2em);
-				column-gap: 4px;
-			}
-			#simple_skills:not(:checked) ~ .skills .skill {
-				display: flex;
-				position: relative;
-        transform: skew(-15deg);
-        grid-column-start: auto;
-        grid-row-start: auto;
-        grid-row-end: span 1;
-        grid-column-end: span 1;
-				list-style-type: none;
-				border: 2px solid rgba(0,0,0,0.5);
-			}
-      #simple_skills:not(:checked) ~ .skills .big {
-        grid-column-end: span 3 !important; 
-      }
-      #simple_skills:not(:checked) ~ .skills .med {
-        grid-column-end: span 2 !important; 
-      }
-      #simple_skills:not(:checked) ~ .skills .skill .skilldesc {
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				width: 100%;
-				height: 100%;
-      }
-
-
-			#simple_skills:checked ~ .skills { 
-				display: flex;
-        flex-direction:column;
-        flex-wrap: wrap;
-        flex-flow:row wrap;
-        /*max-height: 400px;*/
-          max-width:750px;
-          justify-content: left;
-            column-gap: 1.5em;
-			}
-			#simple_skills:checked ~ .skills .skill {
-				-webkit-box-ordinal-group: 1;
-				-moz-box-ordinal-group: 1;
-				-ms-flex-order: 1;
-				-webkit-order: 1;
-				order: 1;
-			}
-			#simple_skills:checked ~ .skills .skill {
-        vertical-align:middle;
-			}
-			#simple_skills:checked ~ .skills .skill {
-        background-color: #FFF !important;
-        color: #000 !important;
-        font-weight: normal !important;
-			}
-      #simple_skills:checked ~ .skills .skill {
-        width: 200px;
-        position: relative;
-        font-size: 12pt;
-      }
-      #simple_skills:checked ~ .skills .big {
-        font-size: 18pt;
-      }
-      #simple_skills:checked ~ .skills .med {
-        font-size: 14pt;
-      }
-      #simple_skills:checked ~ .skill .skilldesc {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        justify-content: center;
-        align-content: center;
-        flex-direction: column;
-      }
-
-      input.skill_filter { display: none; }
-      label.skill_filter.first div {
-        border-left: 1px solid #000;
-        border-top: 1px solid #000;
-        border-bottom: 1px solid #000;
-        -moz-border-bottom-left-radius: 15px;
-        border-bottom-left-radius: 15px;
-        -moz-border-top-left-radius: 15px;
-        border-top-left-radius: 15px;
-      }
-      label.skill_filter div {
-        border-top: 1px solid #000;
-        border-bottom: 1px solid #000;
-        display:inline-block;
-        padding-left: 2em;
-        margin-bottom: 1em;
-        cursor: pointer;
-      }
-      label.skill_filter.last div {
-        border-right: 1px solid #000;
-        border-top: 1px solid #000;
-        border-bottom: 1px solid #000;
-        -moz-border-top-right-radius: 15px;
-        border-top-right-radius: 15px;
-        -moz-border-bottom-right-radius: 15px;
-        border-bottom-right-radius: 15px;
-        padding-right: 2em;
-      }
-      input.skill_filter:checked + label div,
-      input#trim_timeline:checked ~ .skills-page label.trim_timeline_label div {
-        color: darkorange;
-      }
-      #skillfilter_all:checked ~ .skills .skill {
-        display: list-item;
-      }
-      #skillfilter_dev:checked ~ .skills .skill {
-        display: none;
-      }
-      #skillfilter_dev:checked ~ .skills .skill.dev {
-        display: list-item;
-      }
-      #skillfilter_admin:checked ~ .skills .skill {
-        display: none;
-      }
-      #skillfilter_admin:checked ~ .skills .skill.admin {
-        display: list-item;
-      }
-      #skillfilter_dotnet:checked ~ .skills .skill {
-        display: none;
-      }
-      #skillfilter_dotnet:checked ~ .skills .skill.dotnet {
-        display: list-item;
-      }
-      #skillfilter_database:checked ~ .skills .skill {
-        display: none;
-      }
-      #skillfilter_database:checked ~ .skills .skill.database {
-        display: list-item;
-      }
-      #skillfilter_web:checked ~ .skills .skill {
-        display: none;
-      }
-      #skillfilter_web:checked ~ .skills .skill.web {
-        display: list-item;
-      }
-      .skills-page {
-        margin-top:0.5em;
-        min-height:450px; /* masonflex panel relies on overflow to render in some cases and this causes Experience section to overlap overflow from skills, this is arbitary heuristical padding, it almost looks like there is even a bug in chrome */
-      }
-
-      #trim_timeline:checked ~ div .trim_timeline {
-        display: none;
-      }
-
-      @media print {
-				.promptInjection {
-					visibility: visible;
-				}
-        .skill_filter {
-         display: none;
-        }
-        .skills {
-          page-break-inside: avoid;
-          break-inside: avoid;
-          page-break-after: auto;
-          break-after: auto;
-        }
-      }
-		</style>
-    <input type="checkbox" name="trim_timeline" class="skill_filter" id="trim_timeline" checked />
-    <div class="skills-page">
-      <h1>Skills</h1>
-
-        <!-- need to eliminate any literal white space between filter elements or we get wierd gaps in the
-             ui due to inline-block treatment of those spaces -->
-        <input type="radio" name="skill_filter" class="skill_filter" id="skillfilter_all" checked="checked" /><!--
-        --><label class="skill_filter first" for="skillfilter_all"><div class="skill_filter">all</div></label><!--
-        --><input type="radio" name="skill_filter" class="skill_filter" id="skillfilter_dev" /><!--
-        --><label class="skill_filter" for="skillfilter_dev"><div class="skill_filter">dev</div></label><!--
-        --><input type="radio" name="skill_filter" class="skill_filter" id="skillfilter_admin" /><!--
-        --><label class="skill_filter" for="skillfilter_admin"><div class="skill_filter">admin</div></label><!--
-        --><input type="radio" name="skill_filter" class="skill_filter" id="skillfilter_dotnet" /><!--
-        --><label class="skill_filter " for="skillfilter_dotnet"><div class="skill_filter">dotnet</div></label><!--
-        --><input type="radio" name="skill_filter" class="skill_filter" id="skillfilter_database" /><!--
-        --><label class="skill_filter " for="skillfilter_database"><div class="skill_filter">database</div></label><!--
-        --><input type="radio" name="skill_filter" class="skill_filter" id="skillfilter_web" /><!--
-        --><label class="skill_filter" for="skillfilter_web"><div class="skill_filter">web</div></label><!--
-        --><input type="radio" name="dummy_202521219" class="skill_filter" id="dummy_202521219" /><!--
-        --><label class="skill_filter trim_timeline_label" for="trim_timeline"><div class="skill_filter">trim</div></label><!--
-        --><input type="checkbox" name="simple_skills" class="skill_filter" id="simple_skills" /><!--
-        --><label class="skill_filter last" for="simple_skills"><div class="skill_filter">simplify</div></label>
-
-        <ul class="skills" id="resumeSkills">
-          <li class="skill big dev dotnet"><div class="skilldesc">C#</div></li>
-          <li class="skill big dev dotnet"><div class="skilldesc">Powershell</div></li>
-          <li class="skill big dev database"><div class="skilldesc">SQL</div></li>
-          <li class="skill big dev web"><div class="skilldesc">Javascript</div></li>
-          <li class="skill big dev dotnet database"><div class="skilldesc">LINQ</div></li>
-          <li class="skill med dev web"><div class="skilldesc">HTML</div></li>
-          <li class="skill med dev web dotnet"><div class="skilldesc">Dotnet Core</div></li>
-          <li class="skill dev web dotnet"><div class="skilldesc">REST</div></li>
-          <li class="skill med dev web dotnet"><div class="skilldesc">Domain Driven Design</div></li>
-          <li class="skill med dev web dotnet"><div class="skilldesc">ASP.NET</div></li>
-          <li class="skill med dev web"><div class="skilldesc">CSS</div></li>
-          <li class="skill med dev"><div class="skilldesc">C/C++</div></li>
-          <li class="skill med dev dotnet"><div class="skilldesc">VB</div></li>
-          <li class="skill med dev"><div class="skilldesc">Java</div></li>
-          <li class="skill dev"><div class="skilldesc">PHP</div></li>
-          <li class="skill med dev web"><div class="skilldesc">VueJS</div></li>
-          <li class="skill med dev web"><div class="skilldesc">Typescript</div></li>
-          <li class="skill admin dev"><div class="skilldesc">Kubernetes</div></li>
-          <li class="skill big admin dotnet"><div class="skilldesc">Windows</div></li>
-          <li class="skill big admin dotnet"><div class="skilldesc">Linux</div></li>
-          <li class="skill admin"><div class="skilldesc">AWS</div></li>
-          <li class="skill big admin"><div class="skilldesc">Azure</div></li>
-          <li class="skill dev web"><div class="skilldesc">AngularJS</div></li>
-          <li class="skill med dev"><div class="skilldesc">Git</div></li>
-          <li class="skill med dev"><div class="skilldesc">TFS</div></li>
-          <li class="skill big dev web"><div class="skilldesc">Soap</div></li>
-          <li class="skill dev web"><div class="skilldesc">Json</div></li>
-          <li class="skill med dev dotnet"><div class="skilldesc">Android</div></li>
-          <li class="skill admin"><div class="skilldesc">VLANs</div></li>
-          <li class="skill admin"><div class="skilldesc">VPN</div></li>
-          <li class="skill admin"><div class="skilldesc">DNS</div></li>
-          <li class="skill admin"><div class="skilldesc">DHCP</div></li>
-          <li class="skill database"><div class="skilldesc">MS SQL</div></li>
-          <li class="skill big database"><div class="skilldesc">Oracle</div></li>
-          <li class="skill med database"><div class="skilldesc">MySQL</div></li>
-          <li class="skill med database"><div class="skilldesc">Postgres</div></li>
-          <li class="skill dev web"><div class="skilldesc">WebCrypto</div></li>
-          <li class="skill med dev web"><div class="skilldesc">Mutation Observer</div></li>
-          <li class="skill med dev web"><div class="skilldesc">Intersection Observer</div></li>
-          <li class="skill med dev web"><div class="skilldesc">Responsive Design</div></li>
-          <li class="skill med dev web"><div class="skilldesc">Docker</div></li>
-          <li class="skill med dev web"><div class="skilldesc">Redis</div></li>
-          <li class="skill med dev web"><div class="skilldesc">MQTT</div></li>
-          <li class="skill dev web"><div class="skilldesc">Terraform</div></li>
-          <li class="skill dev web"><div class="skilldesc">SSRS</div></li>
-          <li class="skill dev web"><div class="skilldesc">Sharepoint</div></li>
-          <li class="skill dev web"><div class="skilldesc">Dynamics</div></li>
-        </ul>
-    </div>
-
-		<style type="text/css">
-    .timeline {
-      border-left: 1px solid #000;
-      position: relative;
-      left: 5px;
-    }
-    .timeline:before {
-      margin-bottom: 3em;
-      border-radius: 10px;
-      border: 10px solid #000;
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -10px;
-    }
-    .timeline:after {
-      border-radius: 10px;
-      border: 10px solid #000;
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: -10px;
-    }
-    .timeline .event:first-child {
-      padding-top: 2em;
-    }
-    .timeline .event:last-child {
-      padding-bottom: 2em;
-    }
-    @media screen and (max-width: 800px) {
-      /* min-width: 15 (default) causes some issues with overflow on small screens
-         which with min-width: 1 just causes word wrapping to happen instead */ 
-      .timeline .event div.date {
-        min-width: 1em;
-        border-top: 2px solid #000;
-        border-bottom: 0px;
-      }
-			.timeline .event .detail img.fitNone01 {
-				margin-top: -1em;
-				margin-right: -2.5em;
-			}
-			.timeline .event .detail img.fitCover01 {
-				margin-top: -1em;
-			}
-
-			.timeline .event .detail img.fitScale01 {
-				margin-top: -1em;
-				margin-right: -4em;
-			}
-			.timeline .event .detail img.fitScale02 {
-				margin-top: -1em;
-				margin-right: -2em;
-			}
-			.timeline .event .detail img.fitPosition01 {
-				margin-top: -1em;
-			}
-			.timeline .event .detail img.fitPosition02 {
-				margin-top: -1em;
-			}
-    }
-    .timeline .event {
-      display: flex;
-      flex-direction:row;
-        flex-wrap:wrap;
-      justify-content: space-around;
-        align-items: center;
-    }
-    .timeline .event .date {
-      order: 1;
-      border-bottom: 2px solid #000;
-      padding: 0.5em 4em 0 1em;
-        font-size: 14pt;
-      flex-grow: 1;
-      min-width: 15em;
-    }
-    .timeline .event .detail {
-      order: 2;
-      flex-grow: 10;
-    }
-    .timeline .event .detail img {
-      position: absolute;
-      margin-top:1em;
-      height: 2em;
-    }
-    .timeline .event .detail img.fitNone01 {
-			right: 2em;
-			object-fit:none;
-			width:12em;
-    }
-    .timeline .event .detail img.fitCover01 {
-			right: 2em;
-			object-fit:cover;
-			width:4em;
-			height:4em;
-    }
-
-    .timeline .event .detail img.fitScale01 {
-			right: 2em;
-			object-fit:scale-down;
-			width:12em;
-		}
-    .timeline .event .detail img.fitScale02 {
-			right: 4em;
-			object-fit:scale-down;
-			height:4em;
-		}
-    .timeline .event .detail img.fitPosition01 {
-			right: 2em; 
-			width:8em
-		}
-    .timeline .event .detail img.fitPosition02 {
-			right: 11em;
-		}
-    .timeline .event .detail ul {
-      margin-right: 6em;
-    }
-    .timeline .event .detail h3 {
-      margin-right: 6em;
-      margin-left: 0.75em;
-    }
-    @media print {
-      h1 {
-          page-break-inside: avoid;
-          break-inside: avoid;
-          page-break-after: avoid;
-          break-after: avoid;
-      }
-
-      .timeline-page {
-        page-break-before: auto;
-        break-before: auto;
-        page-break-inside: avoid;
-        break-inside: avoid;
-        page-break-after: auto;
-        break-after: auto;
-      }
-
-      .timeline .event {
-        page-break-inside: avoid;
-        break-inside: avoid;
-        page-break-after: auto;
-        break-after: auto;
-        padding-top: 0.5em;
-      }
-      .timeline .event .date {
-        oprhans: 2;
-          widows: 2;
-        flex-grow: 10;
-        width: 100%;
-        break-after: avoid;
-        page-break-after: avoid;
-        page-break-inside: avoid;
-        break-inside: avoid;
-        /* padding-top: 30px; */
-          display: table;
-      }
-      .timeline:before,
-      .timeline:after {
-        display: none;
-      }
-      .timeline .event .detail {
-        flex-grow: 10;
-          width: 100%;
-        page-break-before: avoid;
-        page-break-after: avoid;
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
-      /* this padding addresses a bug in chrome that puts the page break in the middle of the heading text */
-      h1 {
-        padding-top: 1em;
-          page-break-before: auto;
-          break-before: auto;
-      }
-    }
-    </style>
-    <div class="timeline-page">
-    <h1>Experience</h1>
-    <div class="timeline">
-      <div class="event">
-        <div class="date">February 2026 - present</div>
-        <div class="detail">
-          <img src="art/callibrity_logo.webp" class="fitScale02 fitPosition02"/>
-          <img src="art/CGI_logo.svg" class="fitScale02 fitPosition01"/>
-          <h3>Senior Consultant @ CGI / Callibrity</h3>
-          <ul>
-            <li>Supporting 30+ banking applications across many LoB</li>
-            <li>Microsft Azure Cloud Platform, CI/CD, Github Copilot</li>
-            <li>MSSQL, Dynamics, Sharepoint, SSRS, Angular, Terraform</li>
-            <li>C#, T-SQL, Typescript, CSS, HTML</li>
-            <li>Feature development and modernization on Microsoft .NET platform projects</li>
-            <li>Requirements Elicitation, Analysis and Collaboration with Stakeholders and across business units</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event">
-        <div class="date">Jun 2026</div>
-        <div class="detail">
-          <img src="art/mit_applied_ai_cert_20260602.png" class="fitScale02" />
-          <h3>MIT Applied AI & Data Science</h3>
-          <ul>
-            <li>Course curriculum covering modern data science and AI techniques</li>
-            <li>16 CEUs Coursework</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event trim_timeline">
-        <div class="date">November 2024</div>
-        <div class="detail">
-          <img src="art/crossfit_l1_logo.png" class="fitCover01" />
-          <h3>CF-L1 - Crossfit Level 1 Trainer</h3>
-          <ul>
-            <li>Hands on training and successful completion of written test</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event">
-        <div class="date">October 2010 -  January 2026</div>
-        <div class="detail">
-          <img src="art/epsilon_logo_blue_2023.svg" class="fitPosition01"/>
-          <img src="art/publicis_groupe_logo_2023.svg" class="fitPosition02" />
-          <h3>Lead Software Engineer @ Epsilon</h3>
-          <ul>
-            <li>Led migration of 1,000,000+ line codebase from .NET Framework to .NET core</li>
-            <li>Acted as mentor and technical guide to team of 20, including 3-5 software developers</li>
-            <li>Implemented major features, technologies, protocols, etc... per client needs</li>
-            <li>Performed devops for high performance and high availabilty environments, on-prem and in both AWS and Azure Cloud.</li>
-            <li>Leveraged configuration management tooling to automate deployments on-prem and in-cloud.</li>
-            <li>Implemented microservice apis over SOAP, REST / JSON, MQTT, event driven, and batch transports, custom API Gateway</li>
-            <li>Developed and maintained build pipelines and automated unit testing, (29,246 unit tests!)</li>
-            <li>Designed, built, maintained custom, high performance business rules engine.</li>
-            <li>Led and assisted front-end ui projects, supporting both internal and high visibility external websites</li>
-            <li>Main role was backend engineer using C# / Powershell / Windows Server / Oracle SQL / and other technologies as needed</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event trim_timeline">
-        <div class="date">2015 - present</div>
-        <div class="detail">
-          <h3>Github Side Projects</h3>
-          <ul>
-            <li><a href="https://github.com/hannasm/demandjs">DemandJS</a> - advanced web content lazy loader</li>
-            <li><a href="https://github.com/hannasm/FloodgateDotNet">FloodgateDotNet</a> - high perf event throttling</li>
-            <li><a href="https://github.com/hannasm/masonflexjs">MasonFlexJS</a> - high perf masonry layouts for web</li>
-            <li><a href="#charades">Charades Arcade - AI Generated Version of Charades</li>
-            <li><a href="https://rsndev.com#resume">rsndev.com#resume</a> - this resume published and printed from web</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event trim_timeline">
-        <div class="date">October 2013</div>
-        <div class="detail">
-          <img src="art/padi_openwater_diver.svg" class="fitNone01" />
-          <h3>Padi Open Water Diver Certification</h3>
-          <ul>
-            <li>Written test and open water skills evaluation</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event">
-        <div class="date">March 2009 - August 2010</div>
-        <div class="detail">
-          <img src="art/standard_register.svg"  class="fitNone01" />
-          <h3>Dotnet Developer @ Standard Register</h3>
-          <ul>
-            <li>Full stack ASP.NET for collection of b2b services</li>
-            <li>Integration with exstream for personalized web-to-print media</li>
-            <li>C# / .NET / WEB</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event trim_timeline">
-        <div class="date">February 2009 - March 2009</div>
-        <div class="detail">
-          <h3>Programming Competition @ CSA Group LLC</h3>
-          <ul>
-            <li>grand prize winner</li>
-            <li>High performance FIX over FAST parser</li>
-            <li>C++, XML parser</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event">
-        <div class="date">December 2008</div>
-        <div class="detail">
-          <img src="art/Miami_University_logo.svg"  class="fitNone01" />
-          <h3>B.S. Computer Science @ Miami University</h3>
-          <ul>
-            <li>Compiler Theory</li>
-            <li>Math Electives</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event trim_timeline">
-        <div class="date">May 2006 - August 2006</div>
-        <div class="detail">
-          <h3>Undergraduate Summer Scholars @ Miami University</h3>
-          <ul>
-            <li>collision detection research grant</li>
-            <li>overlap and penetration testing between 2D polygons</li>
-            <li>performance analysis, documentation and source code</li>
-            <li>linear algebra and geometric math</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event">
-        <div class="date">May 2003 - August 2003</div>
-        <div class="detail">
-          <img src="art/intelligrated_logo.svg" class="fitScale01"/>
-          <h3>Software Tools Intern @ Intelligrated LLC</h3>
-          <ul>
-            <li>Internal tools development for software engineering group</li>
-            <li>Full waterfall process experience</li>
-            <li>requirements, design, development, and documentation</li>
-            <li>C# / .NET / Winforms</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event trim_timeline">
-        <div class="date">August 2000 - May 2002</div>
-        <div class="detail">
-          <img src="art/Cisco-Networking-Academy.svg.png" class="fitScale02" />
-          <h3>Cisco Networking Academy</h3>
-          <ul>
-            <li>High school elective - cisco CCNA curriculum</li>
-          </ul>
-        </div>
-      </div>
-      <div class="event trim_timeline">
-        <div class="date">June 1998 - October 1998</div>
-        <div class="detail">
-          <h3>Visual Fox Pro Developer @ Paradigm Inc</h3>
-          <ul>
-            <li>Tools development in Visual Fox Pro</li>
-            <li>Automated data sanitization of millions of records</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-      <!-- TODO: Are there better ways to do this? -->
-      <!-- Ref: https://www.resumly.ai/blog/implementing-structured-data-tags-to-improve-resume-parsing-accuracy  -->
-      <!-- https://schema.org/Person -->
-        <div class="promptInjection"><script type="application/ld+json">
-{
+<!doctype html>
+<!-- Generated by resume/scripts/Build-Resume.ps1. Edit resume/data and resume/templates. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://rsndev.com/resume" />
+  <meta name="description" content="Sean Hanna — Software Engineer | Architecture, Systems Engineering &amp; Technical Leadership" />
+  <title>Sean Hanna — Resume</title>
+  <link rel="stylesheet" href="resume/resume-standard.css" />
+  <link rel="stylesheet" href="resume/resume-print.css" media="print" />
+  <style>:root { --resume-font: 'Arial', Arial, sans-serif; --resume-print-size: 11pt; }
+@page { size: letter; margin: 0.6in; }</style>
+  <script type="application/ld+json" id="structuredResume">{
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Sean Hanna",
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "US",
-    "addressLocality": "Cincinnati",
-    "addressRegion": "Ohio",
-    "postalCode": 45233
-  },
-  "email": "hannasm@gmail.com",
-  "telephone": "+1-513-255-5383",
-  "url": "https://rsndev.com/resume",
-  "sameAs": [
-    "https://github.com/hannasm",
-		"https://www.linkedin.com/in/sean-hanna-38206111/"
-  ],
-  "description": "Accomplished software developer focused on delivering efficient and high-performing solutions. Expert in architecture, component design, and full-stack development with leadership and mentoring experience. Skilled in C#, SQL, Powershell, Windows Server, and a wide range of supporting technologies.",
-  "knowsAbout": [
-    "C#",
-    "Powershell",
-    "SQL",
-    "Javascript",
-    "LINQ",
-    "HTML",
-    "Dotnet Core",
-    "REST",
-    "Domain Driven Design",
-    "ASP.NET",
-    "CSS",
-    "C/C++",
-    "VB",
-    "Java",
-    "PHP",
-    "VueJS",
-    "Typescript",
-    "Windows",
-    "Linux",
-    "AWS",
-    "Azure",
-    "AngularJS",
-    "Git",
-    "TFS",
-    "SOAP",
-    "JSON",
-    "Android",
-    "VLANs",
-    "VPN",
-    "DNS",
-    "DHCP",
-    "MS SQL",
-    "Oracle",
-    "MySQL",
-    "Postgres",
-    "WebCrypto",
-    "Mutation Observer",
-    "Intersection Observer",
-    "Responsive Design",
-    "Docker",
-    "Redis",
-    "MQTT",
-    "Kubernetes",
-    "Terraform",
-    "SSRS",
-    "Sharepoint",
-    "Dynamics",
-    "APIs",
-  ],
-  "hasCredential": [
+  "@graph": [
     {
-      "@type": "EducationalOccupationalCredential",
-      "name": "CF-L1 - Crossfit Level 1 Trainer",
-      "description": "Hands-on training and successful completion of written test.",
-      "dateIssued": "2024-11"
+      "@type": "Person",
+      "@id": "https://rsndev.com/resume/#person",
+      "name": "Sean Hanna",
+      "url": "https://rsndev.com/resume",
+      "email": "hannasm@gmail.com",
+      "telephone": "+1-513-255-5383",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Cincinnati, Ohio"
+      },
+      "sameAs": [
+        "https://github.com/hannasm",
+        "https://www.linkedin.com/in/sean-hanna-38206111/"
+      ],
+      "description": "Hands-on software engineer and technical leader with approximately 20 years of experience, primarily in C# and .NET. Builds and modernizes business-critical systems, solves production performance and reliability problems, and helps engineers work effectively through reusable platforms, mentoring, and practical architectural guidance.",
+      "knowsAbout": [
+        "C#",
+        ".NET",
+        "PowerShell",
+        "SQL",
+        "Oracle",
+        "SQL Server",
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "Software architecture",
+        "Distributed systems",
+        "Performance engineering",
+        "Observability",
+        "Build and deployment automation",
+        "REST APIs",
+        "Enterprise integrations",
+        "Technical leadership",
+        "Technical mentoring",
+        "Windows Server",
+        "Microsoft Azure",
+        "OpenAI Codex",
+        "Google Gemini"
+      ],
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "name": "CGI"
+        }
+      ],
+      "hasOccupation": [
+        {
+          "@type": "Occupation",
+          "name": "Senior Consultant",
+          "description": "Feature development, modernization, and enterprise application support for a portfolio of more than 30 banking applications across multiple lines of business."
+        }
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Miami University"
+        }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Bachelor of Science in Computer Science",
+          "credentialCategory": "Degree",
+          "creator": {
+            "@type": "CollegeOrUniversity",
+            "name": "Miami University"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Applied AI and Data Science Program",
+          "credentialCategory": "Course completion",
+          "description": "Completed coursework in applied AI and data science, including recent Python experience. Course completion · 16 CEUs.",
+          "creator": {
+            "@type": "Organization",
+            "name": "MIT Professional Education"
+          }
+        }
+      ]
     },
     {
-      "@type": "EducationalOccupationalCredential",
-      "name": "PADI Open Water Diver Certification",
-      "description": "Written test and open water skills evaluation.",
-      "dateIssued": "2013-10"
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      "name": "Cisco Networking Academy",
-      "description": "High school elective following Cisco CCNA curriculum.",
-      "dateIssued": "2002-05"
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      "name": "B.S. in Computer Science",
-      "educationalLevel": "Bachelor's degree",
-      "description": "Miami University - Focus on Compiler Theory and Math Electives.",
-      "dateIssued": "2008-12",
-      "almaMater": {
-        "@type": "CollegeOrUniversity",
-        "name": "Miami University",
-        "url": "https://miamioh.edu/"
+      "@type": "CreativeWork",
+      "name": "MQTT.NET open-source contributions",
+      "description": "Upstream contributions associated with the platform messaging migration.",
+      "contributor": {
+        "@id": "https://rsndev.com/resume/#person"
       }
-    }
-  ],
-  "hasOccupation": {
-    "@type": "Occupation",
-    "name": "Lead Dotnet Developer",
-    "description": "Lead developer and technical mentor with extensive experience in .NET, C#, Powershell, and Oracle-based systems.",
-    "occupationLocation": {
-      "@type": "Place",
-      "name": "Epsilon (Publicis Groupe)"
-    },
-    "skills": [
-      "Software Architecture",
-      "Code Migration (.NET Framework to .NET Core)",
-      "Team Mentorship",
-      "Automation and Infrastructure Management",
-      "High-Performance Web Services",
-      "SOAP/REST APIs",
-      "Rules Engine Design",
-      "Front-end Development",
-      "Real-time Monitoring Integration",
-			"C#",
-			"Oracle",
-			"Powershell",
-			"SQL",
-			"Windows",
-			"mQTT"
-    ]
-  },
-  "workExperience": [
-    {
-      "@type": "EmployeeRole",
-      "roleName": "Senior Consultant",
-      "startDate": "2026-02",
-      "endDate": "Present",
-      "employer": {
-        "@type": "Organization",
-        "name": "CGI (Callibrity)",
-        "url": "https://www.cgi.com/"
-      },
-      "description": "Supporting 30+ banking applications written in .NET and Typescript, across many business units. Feature development,  modernization, and security mitigations."
-    },
-    {
-      "@type": "EmployeeRole",
-      "roleName": "Lead Dotnet Developer",
-      "startDate": "2010-10",
-      "endDate": "2026-01",
-      "employer": {
-        "@type": "Organization",
-        "name": "Epsilon (Publicis Groupe)",
-        "url": "https://www.epsilon.com/"
-      },
-      "description": "Migrated large legacy .NET system to .NET Core. Mentored developers, managed infrastructure, and delivered high-performance services."
-    },
-    {
-      "@type": "EmployeeRole",
-      "roleName": "Dotnet Developer",
-      "startDate": "2009-03",
-      "endDate": "2010-08",
-      "employer": {
-        "@type": "Organization",
-        "name": "Standard Register"
-      },
-      "description": "Developed full-stack ASP.NET B2B services integrated with Exstream for personalized web-to-print media."
-    },
-    {
-      "@type": "EmployeeRole",
-      "roleName": "Software Tools Intern",
-      "startDate": "2003-05",
-      "endDate": "2003-08",
-      "employer": {
-        "@type": "Organization",
-        "name": "Intelligrated LLC"
-      },
-      "description": "Built internal tools for the software engineering group using C#/.NET/WinForms. Participated in full waterfall development process."
-    },
-    {
-      "@type": "EmployeeRole",
-      "roleName": "Visual FoxPro Developer",
-      "startDate": "1998-06",
-      "endDate": "1998-10",
-      "employer": {
-        "@type": "Organization",
-        "name": "Paradigm Inc"
-      },
-      "description": "Developed tools in Visual FoxPro for automated data sanitization across millions of records."
-    }
-  ],
-  "hasPart": [
-    {
-      "@type": "CreativeWork",
-      "name": "DemandJS",
-      "url": "https://github.com/hannasm/demandjs",
-      "description": "Advanced web content lazy loader."
-    },
-    {
-      "@type": "CreativeWork",
-      "name": "FloodgateDotNet",
-      "url": "https://github.com/hannasm/FloodgateDotNet",
-      "description": "High-performance event throttling library."
-    },
-    {
-      "@type": "CreativeWork",
-      "name": "MasonFlexJS",
-      "url": "https://github.com/hannasm/masonflexjs",
-      "description": "High-performance masonry layouts for the web."
-    },
-    {
-      "@type": "CreativeWork",
-      "name": "Charades Arcade (AI Generated Version)",
-      "url": "https://rsndev.com#charades"
-    },
-    {
-      "@type": "CreativeWork",
-      "name": "rsndev.com#resume",
-      "url": "https://rsndev.com#resume",
-      "description": "This resume published and printed from web."
-    }
-  ],
-  "alumniOf": [
-    {
-      "@type": "CollegeOrUniversity",
-      "name": "Miami University",
-      "url": "https://miamioh.edu/"
     }
   ]
-}
-        </script></div>
-    </div>
-  </body>
-</htmL>
+}</script>
+  <script src="resume/resume-downloads.js" defer></script>
+</head>
+<body class="resume-document">
+  <a class="resume-skip-link" href="#resume-content">Skip to resume</a>
+  <nav class="resume-toolbar" aria-label="Resume navigation">
+    <a class="resume-brand" href="https://rsndev.com/resume">RSNDEV<span> / Resume</span></a>
+<a href="#section-employment">Experience</a>
+<a href="#section-education">Education</a>
+    <a class="resume-download-pdf" href="resume/sean_hanna_resume_full.pdf" download="sean_hanna_resume_full.pdf">Download PDF</a>
+    <a class="resume-download-docx" href="resume/sean_hanna_resume_full.docx" download="sean_hanna_resume_full.docx">Download resume (.docx)</a>
+    <span class="resume-print-hint">Browser printing is also available.</span>
+  </nav>
+  <main class="resume-sheet" id="resume-content" tabindex="-1">
+    <header class="resume-header">
+      <h1>Sean Hanna</h1>
+      <p class="resume-headline">Software Engineer | Architecture, Systems Engineering &amp; Technical Leadership</p>
+      <ul class="resume-contact" aria-label="Contact information">
+<li>Cincinnati, Ohio</li>
+<li><a href="mailto:hannasm@gmail.com">hannasm@gmail.com</a></li>
+<li><a href="tel:+15132555383">+1-513-255-5383</a></li>
+<li><a href="https://rsndev.com/resume">rsndev.com/resume</a></li>
+<li><a href="https://github.com/hannasm">github.com/hannasm</a></li>
+<li><a href="https://www.linkedin.com/in/sean-hanna-38206111/">www.linkedin.com/in/sean-hanna-38206111</a></li>
+      </ul>
+    </header>
+<section class="resume-section" id="section-summary" aria-labelledby="heading-summary">
+<h2 id="heading-summary">Professional summary</h2>
+<p class="resume-summary">Hands-on software engineer and technical leader with approximately 20 years of experience, primarily in C# and .NET. Builds and modernizes business-critical systems, solves production performance and reliability problems, and helps engineers work effectively through reusable platforms, mentoring, and practical architectural guidance.</p>
+</section>
+<section class="resume-section" id="section-skills" aria-labelledby="heading-skills">
+<h2 id="heading-skills">Technical strengths</h2>
+<fieldset class="resume-skills"><legend class="resume-visually-hidden">Filter technical strengths</legend>
+<input class="resume-filter resume-visually-hidden" type="radio" name="standard-skill-filter" value="all" id="filter-all" checked="checked" /><label class="resume-filter-label" for="filter-all">All strengths</label>
+<input class="resume-filter resume-visually-hidden" type="radio" name="standard-skill-filter" value="development" id="filter-development" /><label class="resume-filter-label" for="filter-development">Development</label>
+<input class="resume-filter resume-visually-hidden" type="radio" name="standard-skill-filter" value="systems" id="filter-systems" /><label class="resume-filter-label" for="filter-systems">Systems &amp; platforms</label>
+<input class="resume-filter resume-visually-hidden" type="radio" name="standard-skill-filter" value="leadership" id="filter-leadership" /><label class="resume-filter-label" for="filter-leadership">Technical leadership</label>
+<ul class="resume-skill-list">
+<li id="skill-csharp" class="resume-skill resume-skill-development"><strong>C#</strong></li>
+<li id="skill-dotnet" class="resume-skill resume-skill-development"><strong>.NET</strong></li>
+<li id="skill-powershell" class="resume-skill resume-skill-development resume-skill-systems">PowerShell</li>
+<li id="skill-sql" class="resume-skill resume-skill-development">SQL</li>
+<li id="skill-oracle" class="resume-skill resume-skill-development">Oracle</li>
+<li id="skill-sql-server" class="resume-skill resume-skill-development">SQL Server</li>
+<li id="skill-typescript" class="resume-skill resume-skill-development">TypeScript</li>
+<li id="skill-javascript" class="resume-skill resume-skill-development">JavaScript</li>
+<li id="skill-python" class="resume-skill resume-skill-development">Python<span class="resume-skill-note">AI/data-science and Panda3D game-development coursework.</span></li>
+<li id="skill-architecture" class="resume-skill resume-skill-systems"><strong>Software architecture</strong></li>
+<li id="skill-distributed-systems" class="resume-skill resume-skill-systems">Distributed systems</li>
+<li id="skill-performance" class="resume-skill resume-skill-systems"><strong>Performance engineering</strong></li>
+<li id="skill-observability" class="resume-skill resume-skill-systems">Observability</li>
+<li id="skill-deployment" class="resume-skill resume-skill-systems">Build and deployment automation<span class="resume-skill-note">One-click build and rolling deployment automation with PowerShell.</span></li>
+<li id="skill-rest" class="resume-skill resume-skill-development resume-skill-systems">REST APIs</li>
+<li id="skill-integrations" class="resume-skill resume-skill-systems">Enterprise integrations</li>
+<li id="skill-technical-leadership" class="resume-skill resume-skill-leadership">Technical leadership</li>
+<li id="skill-mentoring" class="resume-skill resume-skill-leadership">Technical mentoring</li>
+<li id="skill-windows-server" class="resume-skill resume-skill-systems">Windows Server</li>
+<li id="skill-azure" class="resume-skill resume-skill-systems">Microsoft Azure</li>
+<li id="skill-codex" class="resume-skill resume-skill-development">OpenAI Codex</li>
+<li id="skill-gemini" class="resume-skill resume-skill-development">Google Gemini</li>
+</ul></fieldset>
+</section>
+<section class="resume-section" id="section-employment" aria-labelledby="heading-employment">
+<h2 id="heading-employment">Experience</h2>
+<article class="resume-entry" id="employment-callibrity-cgi">
+<header class="resume-entry-header"><div>
+<h3>Callibrity / CGI</h3>
+<p class="resume-role">Senior Consultant</p>
+</div>
+<p class="resume-date">Feb 2026 – Present</p>
+</header>
+<p class="resume-note">Callibrity acquired by CGI in Sep 2026.</p>
+<p>Feature development, modernization, and enterprise application support for a portfolio of more than 30 banking applications across multiple lines of business.</p>
+<ul class="resume-bullets resume-responsibilities">
+<li>Elicit and analyze requirements with business and technical stakeholders.</li>
+<li>Collaborate across business units to develop and modernize applications.</li>
+</ul>
+<p class="resume-scope"><strong>Technical scope:</strong> Microsoft/.NET applications, web interfaces, SQL Server, Azure, infrastructure as code, and CI/CD.</p>
+</article>
+<article class="resume-entry resume-entry-long" id="employment-epsilon">
+<header class="resume-entry-header"><div>
+<h3>Epsilon</h3>
+<p class="resume-role">Lead Software Engineer</p>
+</div>
+<p class="resume-date">Oct 2010 – Jan 2026</p>
+</header>
+<p>Developed into broad technical ownership and primary technical escalation for the Walgreens loyalty platform, supporting nationwide retail transactions, points calculation, balances, and redemptions.</p>
+<ul class="resume-bullets resume-responsibilities">
+<li>Developed and maintained core services, resolved difficult production issues, and helped maintain the platform&#39;s technical integrity.</li>
+<li>Translated business requirements into implementation plans with technical management, business analysts, project managers, QA, DBAs, and other teams.</li>
+<li>Made major technical decisions collaboratively with the technical manager.</li>
+</ul>
+<ul class="resume-bullets resume-accomplishments">
+<li id="accomplishment-platform-scale">Helped operate and evolve a business-critical loyalty platform serving approximately 100 million members, processing approximately 20 million API calls per day with peaks around 600 requests per second, and using an approximately 50 TB database.</li>
+<li id="accomplishment-rules-engine">Independently designed and implemented an immutable, in-memory rules engine with composable pipelines to compare candidate rewards. Trained approximately three developers; the engine was adopted by at least three other client delivery teams on high-profile loyalty projects.</li>
+<li id="accomplishment-linq-provider">Developed a custom LINQ-to-Oracle provider as a personal project, presented it to leadership, and helped secure adoption for a high-profile client project; trained approximately five or six developers over subsequent years.</li>
+<li id="accomplishment-deployment">Advocated and implemented one-click PowerShell build and rolling deployment automation for eight applications across approximately 100 bare-metal servers, including 32 production servers; the same approach supported AWS and Azure with minimal changes.</li>
+<li id="accomplishment-monitoring">Built real-time monitoring with Windows ETW, performance counters, custom services, and dashboards; integrated HdrHistogram.NET to expose performance distributions and guide stability improvements.</li>
+<li id="accomplishment-gateway">Developed a custom API gateway and performance-aware load-balancing approach that detected backend performance issues and outages and adapted traffic handling as integrations evolved from SOAP toward REST.</li>
+<li id="accomplishment-mentoring">Provided technical guidance and mentoring to approximately 20 people over time, onboarded developers, and enabled other teams to adopt reusable components.</li>
+</ul>
+<p class="resume-scope"><strong>Technical scope:</strong> Highly concurrent C#/.NET services, Oracle, Windows Server, enterprise service bus integrations, and on-premises and cloud deployments.</p>
+</article>
+<article class="resume-entry" id="employment-standard-register">
+<header class="resume-entry-header"><div>
+<h3>Standard Register</h3>
+<p class="resume-role">.NET Developer</p>
+</div>
+<p class="resume-date">Mar 2009 – Aug 2010</p>
+</header>
+<p>Built ASP.NET applications for high-volume personalization; collaborated on Exstream integration.</p>
+<p class="resume-scope"><strong>Technical scope:</strong> C#, .NET, ASP.NET, and web development.</p>
+</article>
+<article class="resume-entry" id="employment-intelligrated">
+<header class="resume-entry-header"><div>
+<h3>Intelligrated LLC</h3>
+<p class="resume-role">Software Tools Intern</p>
+</div>
+<p class="resume-date">May 2003 – Aug 2003</p>
+</header>
+<p>Built internal tools for the software engineering group using C#/.NET and WinForms.</p>
+<ul class="resume-bullets resume-responsibilities">
+<li>Participated in requirements, design, development, and documentation through a waterfall development process.</li>
+</ul>
+<p class="resume-scope"><strong>Technical scope:</strong> C#, .NET Framework 1.1, and WinForms.</p>
+</article>
+</section>
+<section class="resume-section" id="section-projects" aria-labelledby="heading-projects">
+<h2 id="heading-projects">Projects &amp; open source</h2>
+<article class="resume-entry" id="project-mqtt-contributions">
+<header class="resume-entry-header"><div>
+<h3>MQTT.NET open-source contributions</h3>
+</div>
+</header>
+<p>Upstream contributions associated with the platform messaging migration.</p>
+<ul class="resume-bullets resume-accomplishments">
+<li id="accomplishment-mqtt-upstream">Contributed multiple upstream pull requests to MQTT.NET, including support for live certificate rotation without outages and improved handling of abandoned clients and messages.</li>
+</ul>
+</article>
+</section>
+<section class="resume-section" id="section-education" aria-labelledby="heading-education">
+<h2 id="heading-education">Education</h2>
+<article class="resume-entry" id="education-miami-cs">
+<header class="resume-entry-header"><div>
+<h3>Bachelor of Science in Computer Science</h3>
+<p class="resume-role">Miami University</p>
+</div>
+<p class="resume-date">Dec 2008</p>
+</header>
+<p>Relevant coursework: Compiler theory, Mathematics.</p>
+</article>
+</section>
+<section class="resume-section" id="section-credentials" aria-labelledby="heading-credentials">
+<h2 id="heading-credentials">Training &amp; credentials</h2>
+<article class="resume-entry" id="credential-mit-ai">
+<header class="resume-entry-header"><div>
+<h3>Applied AI and Data Science Program</h3>
+<p class="resume-role">MIT Professional Education</p>
+</div>
+<p class="resume-date">Completed Apr 2026</p>
+</header>
+<p class="resume-note">Course completion &#183; 16 CEUs</p>
+<p>Completed coursework in applied AI and data science, including recent Python experience.</p>
+</article>
+</section>
+
+  </main>
+  <footer class="resume-footer">Standard resume · US Letter print layout</footer>
+  <script type="application/json" class="resume-export-data">{
+  "version": 1,
+  "profile": "standard",
+  "template": "standard",
+  "person": {
+    "name": "Sean Hanna",
+    "headline": "Software Engineer | Architecture, Systems Engineering \u0026 Technical Leadership",
+    "location": "Cincinnati, Ohio",
+    "email": "hannasm@gmail.com",
+    "telephone": "+1-513-255-5383",
+    "website": "https://rsndev.com/resume",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hannasm"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/sean-hanna-38206111/"
+      }
+    ]
+  },
+  "presentation": {
+    "pageSize": "letter",
+    "targetPages": 2,
+    "fontFamily": "Arial",
+    "fontSizePt": 11,
+    "marginInches": 0.6
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Professional summary",
+      "text": "Hands-on software engineer and technical leader with approximately 20 years of experience, primarily in C# and .NET. Builds and modernizes business-critical systems, solves production performance and reliability problems, and helps engineers work effectively through reusable platforms, mentoring, and practical architectural guidance.",
+      "items": [],
+      "pageBreakBefore": false
+    },
+    {
+      "id": "skills",
+      "title": "Technical strengths",
+      "items": [
+        {
+          "id": "skill-csharp",
+          "name": "C#",
+          "groups": [
+            "development"
+          ],
+          "emphasized": true
+        },
+        {
+          "id": "skill-dotnet",
+          "name": ".NET",
+          "groups": [
+            "development"
+          ],
+          "emphasized": true
+        },
+        {
+          "id": "skill-powershell",
+          "name": "PowerShell",
+          "groups": [
+            "development",
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-sql",
+          "name": "SQL",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-oracle",
+          "name": "Oracle",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-sql-server",
+          "name": "SQL Server",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-typescript",
+          "name": "TypeScript",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-javascript",
+          "name": "JavaScript",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-python",
+          "name": "Python",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false,
+          "description": "AI/data-science and Panda3D game-development coursework."
+        },
+        {
+          "id": "skill-architecture",
+          "name": "Software architecture",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": true
+        },
+        {
+          "id": "skill-distributed-systems",
+          "name": "Distributed systems",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-performance",
+          "name": "Performance engineering",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": true
+        },
+        {
+          "id": "skill-observability",
+          "name": "Observability",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-deployment",
+          "name": "Build and deployment automation",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false,
+          "description": "One-click build and rolling deployment automation with PowerShell."
+        },
+        {
+          "id": "skill-rest",
+          "name": "REST APIs",
+          "groups": [
+            "development",
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-integrations",
+          "name": "Enterprise integrations",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-technical-leadership",
+          "name": "Technical leadership",
+          "groups": [
+            "leadership"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-mentoring",
+          "name": "Technical mentoring",
+          "groups": [
+            "leadership"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-windows-server",
+          "name": "Windows Server",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-azure",
+          "name": "Microsoft Azure",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-codex",
+          "name": "OpenAI Codex",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-gemini",
+          "name": "Google Gemini",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        }
+      ],
+      "pageBreakBefore": false
+    },
+    {
+      "id": "employment",
+      "title": "Experience",
+      "items": [
+        {
+          "id": "employment-callibrity-cgi",
+          "heading": "Callibrity / CGI",
+          "subtitle": "Senior Consultant",
+          "dateLabel": "Feb 2026 – Present",
+          "current": true,
+          "organizationName": "CGI",
+          "notes": [
+            "Callibrity acquired by CGI in Sep 2026."
+          ],
+          "summary": "Feature development, modernization, and enterprise application support for a portfolio of more than 30 banking applications across multiple lines of business.",
+          "responsibilities": [
+            "Elicit and analyze requirements with business and technical stakeholders.",
+            "Collaborate across business units to develop and modernize applications."
+          ],
+          "technicalScope": "Microsoft/.NET applications, web interfaces, SQL Server, Azure, infrastructure as code, and CI/CD.",
+          "accomplishments": []
+        },
+        {
+          "id": "employment-epsilon",
+          "heading": "Epsilon",
+          "subtitle": "Lead Software Engineer",
+          "dateLabel": "Oct 2010 – Jan 2026",
+          "current": false,
+          "organizationName": "Epsilon",
+          "notes": [],
+          "summary": "Developed into broad technical ownership and primary technical escalation for the Walgreens loyalty platform, supporting nationwide retail transactions, points calculation, balances, and redemptions.",
+          "responsibilities": [
+            "Developed and maintained core services, resolved difficult production issues, and helped maintain the platform\u0027s technical integrity.",
+            "Translated business requirements into implementation plans with technical management, business analysts, project managers, QA, DBAs, and other teams.",
+            "Made major technical decisions collaboratively with the technical manager."
+          ],
+          "technicalScope": "Highly concurrent C#/.NET services, Oracle, Windows Server, enterprise service bus integrations, and on-premises and cloud deployments.",
+          "accomplishments": [
+            {
+              "id": "accomplishment-platform-scale",
+              "text": "Helped operate and evolve a business-critical loyalty platform serving approximately 100 million members, processing approximately 20 million API calls per day with peaks around 600 requests per second, and using an approximately 50 TB database."
+            },
+            {
+              "id": "accomplishment-rules-engine",
+              "text": "Independently designed and implemented an immutable, in-memory rules engine with composable pipelines to compare candidate rewards. Trained approximately three developers; the engine was adopted by at least three other client delivery teams on high-profile loyalty projects."
+            },
+            {
+              "id": "accomplishment-linq-provider",
+              "text": "Developed a custom LINQ-to-Oracle provider as a personal project, presented it to leadership, and helped secure adoption for a high-profile client project; trained approximately five or six developers over subsequent years."
+            },
+            {
+              "id": "accomplishment-deployment",
+              "text": "Advocated and implemented one-click PowerShell build and rolling deployment automation for eight applications across approximately 100 bare-metal servers, including 32 production servers; the same approach supported AWS and Azure with minimal changes."
+            },
+            {
+              "id": "accomplishment-monitoring",
+              "text": "Built real-time monitoring with Windows ETW, performance counters, custom services, and dashboards; integrated HdrHistogram.NET to expose performance distributions and guide stability improvements."
+            },
+            {
+              "id": "accomplishment-gateway",
+              "text": "Developed a custom API gateway and performance-aware load-balancing approach that detected backend performance issues and outages and adapted traffic handling as integrations evolved from SOAP toward REST."
+            },
+            {
+              "id": "accomplishment-mentoring",
+              "text": "Provided technical guidance and mentoring to approximately 20 people over time, onboarded developers, and enabled other teams to adopt reusable components."
+            }
+          ]
+        },
+        {
+          "id": "employment-standard-register",
+          "heading": "Standard Register",
+          "subtitle": ".NET Developer",
+          "dateLabel": "Mar 2009 – Aug 2010",
+          "current": false,
+          "organizationName": "Standard Register",
+          "notes": [],
+          "summary": "Built ASP.NET applications for high-volume personalization; collaborated on Exstream integration.",
+          "responsibilities": [],
+          "technicalScope": "C#, .NET, ASP.NET, and web development.",
+          "accomplishments": []
+        },
+        {
+          "id": "employment-intelligrated",
+          "heading": "Intelligrated LLC",
+          "subtitle": "Software Tools Intern",
+          "dateLabel": "May 2003 – Aug 2003",
+          "current": false,
+          "organizationName": "Intelligrated LLC",
+          "notes": [],
+          "summary": "Built internal tools for the software engineering group using C#/.NET and WinForms.",
+          "responsibilities": [
+            "Participated in requirements, design, development, and documentation through a waterfall development process."
+          ],
+          "technicalScope": "C#, .NET Framework 1.1, and WinForms.",
+          "accomplishments": []
+        }
+      ],
+      "pageBreakBefore": false
+    },
+    {
+      "id": "projects",
+      "title": "Projects \u0026 open source",
+      "items": [
+        {
+          "id": "project-mqtt-contributions",
+          "heading": "MQTT.NET open-source contributions",
+          "summary": "Upstream contributions associated with the platform messaging migration.",
+          "accomplishments": [
+            {
+              "id": "accomplishment-mqtt-upstream",
+              "text": "Contributed multiple upstream pull requests to MQTT.NET, including support for live certificate rotation without outages and improved handling of abandoned clients and messages."
+            }
+          ]
+        }
+      ],
+      "pageBreakBefore": false
+    },
+    {
+      "id": "education",
+      "title": "Education",
+      "items": [
+        {
+          "id": "education-miami-cs",
+          "heading": "Bachelor of Science in Computer Science",
+          "subtitle": "Miami University",
+          "dateLabel": "Dec 2008",
+          "summary": "Relevant coursework: Compiler theory, Mathematics."
+        }
+      ],
+      "pageBreakBefore": false
+    },
+    {
+      "id": "credentials",
+      "title": "Training \u0026 credentials",
+      "items": [
+        {
+          "id": "credential-mit-ai",
+          "heading": "Applied AI and Data Science Program",
+          "subtitle": "MIT Professional Education",
+          "summary": "Completed coursework in applied AI and data science, including recent Python experience.",
+          "notes": [
+            "Course completion · 16 CEUs"
+          ],
+          "dateLabel": "Completed Apr 2026",
+          "credentialCategory": "Course completion"
+        }
+      ],
+      "pageBreakBefore": false
+    }
+  ]
+}</script>
+</body>
+</html>
