@@ -214,3 +214,15 @@ confirmed as the sole spoken language.
 Private template formatting, table placement, and validation results are recorded
 in the installed package's documentation. The public `#resume` route remains
 standard-only. Canonical assessments retain their confirmed scopes and ratings.
+
+December 1, 2026: Infrastructure as Code / Configuration Management is assessed
+at Advanced (3), approximately 15 years using the established Epsilon automation
+baseline. The user confirms version-controlled XML environment/application
+definitions and PowerShell scripts that configured existing Windows servers,
+installed patches and dependencies, installed applications, and started them.
+Per-application XML entries defined placement, filesystem paths, IP addresses,
+and DNS names. The deployment accomplishment and both profile selections now
+include this discipline. The scope does not imply hardware/OS provisioning,
+automatic drift reconciliation, or universal idempotency. Terraform remains a
+separate Experienced (2), approximately three-year assessment; overlapping
+experience is not added. Original scale details remain in the canonical evidence.

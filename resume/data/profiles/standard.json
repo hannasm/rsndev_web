@@ -9,7 +9,7 @@
     "engagements": [],
     "accomplishments": ["accomplishment-platform-scale", "accomplishment-rules-engine", "accomplishment-linq-provider", "accomplishment-deployment", "accomplishment-monitoring", "accomplishment-gateway", "accomplishment-mqtt-upstream", "accomplishment-mentoring"],
     "projects": ["project-mqtt-contributions"],
-    "skills": ["skill-csharp", "skill-dotnet", "skill-powershell", "skill-sql", "skill-oracle", "skill-sql-server", "skill-typescript", "skill-javascript", "skill-python", "skill-architecture", "skill-distributed-systems", "skill-performance", "skill-observability", "skill-deployment", "skill-rest", "skill-integrations", "skill-technical-leadership", "skill-mentoring", "skill-windows-server", "skill-azure", "skill-codex", "skill-gemini"],
+    "skills": ["skill-csharp", "skill-dotnet", "skill-powershell", "skill-sql", "skill-oracle", "skill-sql-server", "skill-typescript", "skill-javascript", "skill-python", "skill-architecture", "skill-distributed-systems", "skill-performance", "skill-observability", "skill-iac", "skill-rest", "skill-integrations", "skill-technical-leadership", "skill-mentoring", "skill-windows-server", "skill-azure", "skill-codex", "skill-gemini"],
     "education": ["education-miami-cs"],
     "credentials": ["credential-mit-ai"],
     "industries": [],

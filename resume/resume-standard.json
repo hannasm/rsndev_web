@@ -146,13 +146,12 @@
           "emphasized": false
         },
         {
-          "id": "skill-deployment",
-          "name": "Build and deployment automation",
+          "id": "skill-iac",
+          "name": "Infrastructure as Code / Configuration Management",
           "groups": [
             "systems"
           ],
-          "emphasized": false,
-          "description": "One-click build and rolling deployment automation with PowerShell."
+          "emphasized": false
         },
         {
           "id": "skill-rest",
@@ -274,7 +273,7 @@
             },
             {
               "id": "accomplishment-deployment",
-              "text": "Advocated and implemented one-click PowerShell build and rolling deployment automation for eight applications across approximately 100 bare-metal servers, including 32 production servers; the same approach supported AWS and Azure with minimal changes."
+              "text": "Designed and maintained infrastructure-as-code tooling using version-controlled XML and PowerShell across approximately 100 bare-metal servers, automating server configuration, patching, dependencies, and zero-downtime rolling deployments for eight applications; adapted for AWS and Azure."
             },
             {
               "id": "accomplishment-monitoring",
