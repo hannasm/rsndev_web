@@ -49,8 +49,9 @@ hosting rewrite. Browser, print, and production-route checks remain future work.
 
 ## Decisions
 
-1. Canonical JSON separates facts from rendering. Existing resume-only details
-   are retained even when not selected for the standard profile.
+1. The standard profile reads only reviewed public data from `data/resume.json`.
+   Private profiles read the full source under `.private-resume/data/`.
+   Both data files use the same schema and stable identifiers.
 2. Explicit profiles reference stable IDs. The public template is `standard`; private templates live in packages such as
    `example`. Targeted profiles reference their chosen template without inheritance.
 3. Consulting engagements are independent of employment. Acquisition transitions
@@ -154,7 +155,7 @@ resume body text, and make no claim of automatic ingestion by recruiting systems
 
 Private renderers, schemas, profiles, artwork, reference documents, and outputs belong
 to the ignored `resume/.private-resume/example/` package. `Build-PrivateResume.ps1 -PackagePath resume/.private-resume/example -Draft`
-loads that package against the same canonical JSON. There is no public private-package hash
+loads that package with the private master when installed. There is no public private-package hash
 panel or generated private document in the site root. The build-only Word renderer allows
 the package to register its own renderer without embedding branded formatting in
 public code. A non-draft private build rejects review selections and incomplete

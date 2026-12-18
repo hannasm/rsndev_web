@@ -35,6 +35,8 @@ function Assert-BuildFails([string] $Expected) {
 try {
     $data = ConvertFrom-Json $dataText -AsHashtable -Depth 100
     $profile = ConvertFrom-Json $profileText -AsHashtable -Depth 100
+    $data.skills += @(@{ id = 'skill-unselected'; name = 'Unused example'; categories = @('tool')
+        contexts = @('unspecified'); publication = 'ready'; sources = @('user-brief') })
     Write-Fixtures $data $profile
     Build-Fixtures
     $html = Get-Content -LiteralPath $htmlPath -Raw
@@ -61,7 +63,7 @@ try {
     $powershell = @($skills.items | Where-Object id -eq 'skill-powershell')[0]
     Assert-Render ('development' -cin $powershell.groups -and 'systems' -cin $powershell.groups) 'skill filtering supports multiple categories'
     Assert-Render ($payloadText -notmatch '"(sources|publication|disclosure|receivedDate|assessment|wording)"') 'browser payload excludes editorial and unselected metadata'
-    Assert-Render ($payloadText -notmatch 'engagement-banking-portfolio|credential-crossfit|skill-kubernetes') 'unselected records absent from browser payload'
+    Assert-Render ($payloadText -notmatch 'skill-unselected|Unused example') 'unselected records absent from browser payload'
     $jsonLdText = [regex]::Match($html, '<script type="application/ld\+json" id="structuredResume">([\s\S]*?)</script>').Groups[1].Value
     Assert-Render (Test-Json -Json $jsonLdText) 'JSON-LD is strict JSON'
     $jsonLd = ConvertFrom-Json $jsonLdText -AsHashtable -Depth 100
@@ -91,18 +93,45 @@ try {
     Assert-Render ((ConvertFrom-Json $escapedLd -AsHashtable -Depth 100)['@graph'][0].name -eq $data.person.name) 'JSON-LD escaping round-trips markup safely'
 
     $data = ConvertFrom-Json $dataText -AsHashtable -Depth 100
-    $data.person.summaryVariants['tailored'] = 'Explicit summary variant.'
-    $data.accomplishments[0].variants = @{ concise = 'Explicit accomplishment variant.' }
+    $data.person.summaryVariants = @{ tailored = 'Explicit summary variant.' }
+    $projectId = $profile.content.projects[0]
+    ($data.projects | Where-Object id -CEQ $projectId).summaryVariants = @{ concise = 'Selected project summary.'; alternate = 'Unselected project summary.' }
+    $profile.wording.summaries[$projectId] = 'concise'
+    ($data.accomplishments | Where-Object id -CEQ 'accomplishment-platform-scale').variants = @{ concise = 'Explicit accomplishment variant.' }
+    $data.education[0].summaryVariants = @{ detailed = 'Selected academic project <details>.'; private = 'Unselected education variant.' }
+    $data.credentials[0].summaryVariants = @{ detailed = 'Selected ML coursework detail.'; private = 'Unselected credential variant.' }
     $profile.summaryVariant = 'tailored'
     $profile.wording.accomplishments['accomplishment-platform-scale'] = 'concise'
+    $profile.wording.summaries[$data.education[0].id] = 'detailed'
+    $profile.wording.summaries[$data.credentials[0].id] = 'detailed'
     $profile.presentation.sectionOrder = @('summary', 'employment', 'skills', 'projects', 'education', 'credentials')
     $profile.presentation.pageBreakBefore = @('education')
     Write-Fixtures $data $profile
     Build-Fixtures
     $variantHtml = Get-Content -LiteralPath $htmlPath -Raw
     Assert-Render ($variantHtml.Contains('Explicit summary variant.') -and $variantHtml.Contains('Explicit accomplishment variant.')) 'named wording variants used without changing canonical statements'
+    Assert-Render ($variantHtml.Contains('Selected academic project &lt;details&gt;.') -and $variantHtml.Contains('Selected ML coursework detail.')) 'education and credential variants render with HTML escaping'
+    $variantPayload = Get-Content -LiteralPath $payloadPath -Raw
+    Assert-Render ($variantPayload.Contains('Selected project summary.') -and $variantHtml.Contains('Selected project summary.') -and -not $variantHtml.Contains('Unselected project summary.')) 'project wording reaches the document and export without exposing alternatives'
+    Assert-Render ($variantPayload -notmatch 'Unselected education variant|Unselected credential variant|summaryVariants') 'academic variants export only selected wording'
     Assert-Render ($variantHtml.IndexOf('id="section-employment"') -lt $variantHtml.IndexOf('id="section-skills"')) 'profile controls section order'
     Assert-Render ($variantHtml.Contains('class="resume-section resume-page-break" id="section-education"')) 'profile controls explicit page breaks'
+
+    $profile.wording.summaries[$data.education[0].id] = 'missing'
+    Write-Fixtures $data $profile
+    Assert-BuildFails 'unknown or unselected summary variant'
+    $profile.wording.summaries[$data.education[0].id] = 'detailed'
+    $profile.content.credentials = @()
+    Write-Fixtures $data $profile
+    Assert-BuildFails 'unknown or unselected summary variant'
+
+    $profile = ConvertFrom-Json $profileText -AsHashtable -Depth 100
+    Write-Fixtures $data $profile
+    Build-Fixtures
+    $defaultPayload = Get-Content -LiteralPath $payloadPath -Raw | ConvertFrom-Json -AsHashtable -Depth 100
+    $education = @($defaultPayload.sections | Where-Object id -CEQ 'education')[0].items[0]
+    $credential = @($defaultPayload.sections | Where-Object id -CEQ 'credentials')[0].items[0]
+    Assert-Render ($education.summary -ceq ('Relevant coursework: ' + ($data.education[0].coursework -join ', ') + '.') -and $credential.summary -ceq $data.credentials[0].description) 'profiles without academic variants retain their original summaries'
 
     $profile = ConvertFrom-Json $profileText -AsHashtable -Depth 100
     $profile.presentation.sectionOrder = @('summary', 'skills', 'employment', 'projects', 'credentials')

@@ -13,7 +13,7 @@ $standardText = Get-Content -LiteralPath (Join-Path $root 'data/profiles/standar
 $synthetic = $standardText | ConvertFrom-Json -AsHashtable -Depth 100
 $synthetic.template = 'standard'
 $synthetic.id = 'test-consulting'
-$synthetic.content.engagements = @('engagement-banking-portfolio')
+$synthetic.content.engagements = @('engagement-example')
 $synthetic.presentation.sectionOrder += 'engagements'
 $synthetic.presentation.pageBreakBefore = @()
 $engagementText = $synthetic | ConvertTo-Json -Depth 100
@@ -29,16 +29,26 @@ function Invoke-Case {
         [scriptblock] $Change = {},
         [string] $ExpectedError,
         [switch] $Engagement,
+        [switch] $PublicSource,
         [switch] $ForPublication
     )
     $fixtureData = ConvertFrom-Json $dataText -AsHashtable -Depth 100
+    $fixtureData.engagements = @(@{
+        id = 'engagement-example'; employmentId = $fixtureData.employment[0].id
+        name = 'Example project'; nameKind = 'descriptive'; client = $null; role = 'Consultant'
+        dates = $fixtureData.employment[0].dates.Clone()
+        summary = 'Example summary'; responsibilities = @('Example work')
+        businessContext = 'Example context'; disclosure = 'Synthetic fixture'
+        publication = 'ready'; sources = @('user-brief')
+    })
     $fixtureProfile = ConvertFrom-Json $(if ($Engagement) { $engagementText } else { $standardText }) -AsHashtable -Depth 100
+    if ($PublicSource) { $fixtureData.engagements = @() }
     & $Change $fixtureData $fixtureProfile
     $fixtureData | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $fixtureDataPath -Encoding utf8
     $fixtureProfile | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $fixtureProfilePath -Encoding utf8
     $failure = $null
     try {
-        $null = & (Join-Path $PSScriptRoot 'Test-Resume.ps1') -DataPath $fixtureDataPath -ProfilePath $fixtureProfilePath -ForPublication:$ForPublication -PassThru -WarningAction SilentlyContinue
+        $null = & (Join-Path $PSScriptRoot 'Test-Resume.ps1') -DataPath $fixtureDataPath -ProfilePath $fixtureProfilePath -PublicSource:$PublicSource -ForPublication:$ForPublication -PassThru -WarningAction SilentlyContinue
     }
     catch { $failure = $_.Exception.Message }
     if ($ExpectedError) {
@@ -52,10 +62,23 @@ function Invoke-Case {
 }
 
 try {
+    Invoke-Case 'public source passes without private records' -PublicSource
+    Invoke-Case 'public source rejects personal variants' {
+        param($d, $p) $d.person.summaryVariants = @{ example = 'Example wording' }
+    } -PublicSource -ExpectedError 'Keep summaryVariants'
+    Invoke-Case 'public source rejects record variants' {
+        param($d, $p) $d.accomplishments[0].variants = @{ example = 'Example wording' }
+    } -PublicSource -ExpectedError 'Keep variants'
+    Invoke-Case 'public source rejects assessment notes' {
+        param($d, $p) $d.skills[0].assessment = @{ asOf = '2026-11'; basis = 'Example evidence' }
+    } -PublicSource -ExpectedError 'Keep assessment'
+    Invoke-Case 'public source rejects hidden records' {
+        param($d, $p) $p.content.skills = @($p.content.skills | Where-Object { $_ -ne 'skill-python' })
+    } -PublicSource -ExpectedError 'Unselected record in public source'
     Invoke-Case 'standard publication passes despite unselected review records' -ForPublication
     $provisionalEngagement = {
         param($d, $p)
-        ($d.engagements | Where-Object id -EQ 'engagement-banking-portfolio').publication = 'review'
+        $d.engagements[0].publication = 'review'
     }
     Invoke-Case 'draft permits unresolved engagement' $provisionalEngagement -Engagement
     Invoke-Case 'publication rejects provisional engagement' $provisionalEngagement -Engagement -ForPublication -ExpectedError "publication='review'"
@@ -92,7 +115,7 @@ try {
     Invoke-Case 'unknown accomplishment wording' { param($d, $p) $p.wording.accomplishments['accomplishment-platform-scale'] = 'missing' } -ExpectedError 'unknown or unselected accomplishment variant'
     Invoke-Case 'explicit canonical wording variant' {
         param($d, $p)
-        $d.accomplishments[0].variants = @{ concise = 'Test fixture alternative wording.' }
+        ($d.accomplishments | Where-Object id -CEQ 'accomplishment-platform-scale').variants = @{ concise = 'Test fixture alternative wording.' }
         $p.wording.accomplishments['accomplishment-platform-scale'] = 'concise'
     }
     Invoke-Case 'page break for absent section' { param($d, $p) $p.presentation.pageBreakBefore = @('additional') } -ExpectedError 'absent section'

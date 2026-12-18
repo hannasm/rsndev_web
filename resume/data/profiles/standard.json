@@ -7,23 +7,26 @@
   "content": {
     "employment": ["employment-callibrity-cgi", "employment-epsilon", "employment-standard-register", "employment-intelligrated"],
     "engagements": [],
-    "accomplishments": ["accomplishment-platform-scale", "accomplishment-rules-engine", "accomplishment-linq-provider", "accomplishment-deployment", "accomplishment-monitoring", "accomplishment-gateway", "accomplishment-mqtt-upstream", "accomplishment-mentoring"],
-    "projects": ["project-mqtt-contributions"],
-    "skills": ["skill-csharp", "skill-dotnet", "skill-powershell", "skill-sql", "skill-oracle", "skill-sql-server", "skill-typescript", "skill-javascript", "skill-python", "skill-architecture", "skill-distributed-systems", "skill-performance", "skill-observability", "skill-iac", "skill-rest", "skill-integrations", "skill-technical-leadership", "skill-mentoring", "skill-windows-server", "skill-azure", "skill-codex", "skill-gemini"],
+    "accomplishments": ["accomplishment-platform-scale", "accomplishment-modernization-roadmap", "accomplishment-rules-engine", "accomplishment-linq-provider", "accomplishment-deployment", "accomplishment-monitoring", "accomplishment-gateway", "accomplishment-backend-escalation", "accomplishment-mentoring", "accomplishment-mqtt-upstream"],
+    "projects": ["project-mqtt-contributions", "project-kubernetes-ci", "project-rag-presentations"],
+    "skills": ["skill-csharp", "skill-dotnet", "skill-aspnet-core", "skill-powershell", "skill-sql", "skill-oracle", "skill-sql-server", "skill-typescript", "skill-javascript", "skill-python", "skill-architecture", "skill-distributed-systems", "skill-performance", "skill-observability", "skill-iac", "skill-rest", "skill-integrations", "skill-technical-leadership", "skill-mentoring", "skill-azure", "skill-azure-devops", "skill-docker", "skill-git", "skill-ai-augmented-engineering", "skill-copilot", "skill-codex"],
     "education": ["education-miami-cs"],
     "credentials": ["credential-mit-ai"],
     "industries": [],
     "additional": []
   },
-  "wording": { "summaries": {}, "accomplishments": {} },
+  "wording": {
+    "summaries": {},
+    "accomplishments": {}
+  },
   "presentation": {
     "sectionOrder": ["summary", "skills", "employment", "projects", "education", "credentials"],
-    "emphasizedSkills": ["skill-csharp", "skill-dotnet", "skill-architecture", "skill-performance"],
+    "emphasizedSkills": ["skill-csharp", "skill-dotnet", "skill-ai-augmented-engineering", "skill-architecture", "skill-performance"],
     "pageSize": "letter",
     "targetPages": 2,
     "fontFamily": "Arial",
     "fontSizePt": 11,
-    "marginInches": 0.6,
+    "marginInches": 0.5,
     "pageBreakBefore": []
   }
 }

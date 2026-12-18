@@ -1,10 +1,11 @@
 #Requires -Version 7.4
 [CmdletBinding()]
 param(
-    [string] $DataPath = (Join-Path $PSScriptRoot '../data/resume.json'),
+    [string] $DataPath,
     [string[]] $ProfilePath,
     [string] $ProfileSchemaPath = (Join-Path $PSScriptRoot '../data/profile.schema.json'),
     [string] $ProfileValidationPath,
+    [switch] $PublicSource,
     [switch] $ForPublication,
     [switch] $PassThru
 )
@@ -12,6 +13,9 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $schemaRoot = Join-Path $PSScriptRoot '../data'
+. (Join-Path $PSScriptRoot 'Resume.Paths.ps1')
+$DataPath = Resolve-ResumeDataPath $DataPath $ProfilePath
+$isTrackedData = [IO.Path]::GetFullPath($DataPath) -eq [IO.Path]::GetFullPath((Join-Path $schemaRoot 'resume.json'))
 $problems = [System.Collections.Generic.List[string]]::new()
 $notices = [System.Collections.Generic.List[string]]::new()
 
@@ -176,12 +180,33 @@ foreach ($path in $ProfilePath) {
             }
         }
     }
-    if ($null -ne $profile.summaryVariant -and -not $data.person.summaryVariants.Contains($profile.summaryVariant)) {
+    if ($PublicSource -or ($isTrackedData -and -not $ProfileValidationPath)) {
+        # Tracked source is visible even when a record never renders.
+        if ($profile.id -cne 'standard') { $problems.Add('Keep tailored profiles under .private-resume.') }
+        $orgIds = @($profile.content.employment | ForEach-Object {
+            if ($byType.employment.ContainsKey($_)) {
+                $job = $byType.employment[$_]
+                $job.organizationId
+                $job.transitions | ForEach-Object organizationId
+            }
+        })
+        if ($data.person.Contains('summaryVariants')) { $problems.Add('Keep summaryVariants under .private-resume.') }
+        foreach ($type in $collections) {
+            $approved = if ($type -eq 'organizations') { $orgIds } else { $profile.content[$type] }
+            foreach ($record in $data[$type]) {
+                if ($record.id -cnotin $approved) { $problems.Add("Unselected record in public source: $($record.id)") }
+                foreach ($key in 'summaryVariants','variants','assessment','disclosure','receivedDate','experiencePeriods','lastUsed') {
+                    if ($record.Contains($key)) { $problems.Add("Keep $key under .private-resume, outside the public source.") }
+                }
+            }
+        }
+    }
+    if ($null -ne $profile.summaryVariant -and (-not $data.person.Contains('summaryVariants') -or -not $data.person.summaryVariants.Contains($profile.summaryVariant))) {
         $problems.Add("$label has unknown summary variant '$($profile.summaryVariant)'.")
     }
     foreach ($id in $profile.wording.summaries.Keys) {
         $record = $null
-        foreach ($type in @('employment', 'engagements')) {
+        foreach ($type in @('employment', 'engagements', 'projects', 'education', 'credentials')) {
             if ($byType[$type].ContainsKey($id) -and $id -cin $profile.content[$type]) { $record = $byType[$type][$id] }
         }
         $variant = $profile.wording.summaries[$id]

@@ -1,7 +1,7 @@
 #Requires -Version 7.4
 [CmdletBinding()]
 param(
-    [string] $DataPath = (Join-Path $PSScriptRoot '../data/resume.json'),
+    [string] $DataPath,
     [string] $ProfilePath = (Join-Path $PSScriptRoot '../data/profiles/standard.json'),
     [string] $OutputDirectory = (Split-Path $PSScriptRoot -Parent),
     [switch] $Check
@@ -10,8 +10,16 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'Resume.Paths.ps1')
+$DataPath = Resolve-ResumeDataPath $DataPath $ProfilePath
+$OutputDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
+if (((Test-PrivateResumePath $ProfilePath) -or (Test-PrivateResumePath $DataPath)) -and
+    -not (Test-PrivateResumePath $OutputDirectory)) {
+    throw 'Choose an output directory under .private-resume for private inputs.'
+}
 . (Join-Path $PSScriptRoot 'Resume.Rendering.ps1')
-$null = & (Join-Path $PSScriptRoot 'Test-Resume.ps1') -DataPath $DataPath -ProfilePath $ProfilePath -ForPublication -PassThru
+$isDefaultOutput = $OutputDirectory.TrimEnd([IO.Path]::DirectorySeparatorChar) -eq [IO.Path]::GetFullPath($root).TrimEnd([IO.Path]::DirectorySeparatorChar)
+$null = & (Join-Path $PSScriptRoot 'Test-Resume.ps1') -DataPath $DataPath -ProfilePath $ProfilePath -PublicSource:$isDefaultOutput -ForPublication -PassThru
 $data = Get-Content -LiteralPath $DataPath -Raw | ConvertFrom-Json -AsHashtable -Depth 100
 $profile = Get-Content -LiteralPath $ProfilePath -Raw | ConvertFrom-Json -AsHashtable -Depth 100
 if ($profile.template -ne 'standard') { throw 'Use Build-PrivateResume.ps1 for a private template package.' }
@@ -82,7 +90,6 @@ if ($profile.id -eq 'standard') {
     $outputs['resume-cover.html'] = $html.Replace('<main class="resume-sheet"', $coverBody + "`n" + '<main class="resume-sheet"')
 }
 $out = [System.IO.Path]::GetFullPath($OutputDirectory)
-$isDefaultOutput = $out.TrimEnd([IO.Path]::DirectorySeparatorChar) -eq [IO.Path]::GetFullPath($root).TrimEnd([IO.Path]::DirectorySeparatorChar)
 if ($isDefaultOutput -and $profile.id -eq 'standard') {
     # Keep the public entry document at the website root. Its companion assets
     # live beside the generated alias under resume/.

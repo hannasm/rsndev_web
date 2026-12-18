@@ -9,7 +9,7 @@
     "schemaVersion": { "const": 1 },
     "person": {
       "type": "object", "additionalProperties": false,
-      "required": ["name", "headline", "location", "email", "telephone", "website", "links", "summary", "summaryVariants"],
+      "required": ["name", "headline", "location", "email", "telephone", "website", "links", "summary"],
       "properties": {
         "name": { "$ref": "#/$defs/text" }, "headline": { "$ref": "#/$defs/text" },
         "location": { "$ref": "#/$defs/text" }, "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
@@ -104,7 +104,7 @@
     "project": {
       "allOf": [{ "$ref": "#/$defs/entity" }, { "$ref": "#/$defs/associations" }], "unevaluatedProperties": false,
       "required": ["name", "description", "employmentIds", "engagementIds"],
-      "properties": { "name": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" }, "url": { "$ref": "#/$defs/url" }, "dates": { "$ref": "#/$defs/dates" } }
+      "properties": { "name": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" }, "summaryVariants": { "$ref": "#/$defs/variants" }, "url": { "$ref": "#/$defs/url" }, "dates": { "$ref": "#/$defs/dates" } }
     },
     "skill": {
       "allOf": [{ "$ref": "#/$defs/entity" }, { "$ref": "#/$defs/associations" }], "unevaluatedProperties": false,
@@ -133,7 +133,8 @@
       "required": ["institution", "degree", "field", "completionDate", "coursework"],
       "properties": {
         "institution": { "$ref": "#/$defs/text" }, "degree": { "$ref": "#/$defs/text" }, "field": { "$ref": "#/$defs/text" },
-        "startDate": { "$ref": "#/$defs/date" }, "completionDate": { "$ref": "#/$defs/date" }, "coursework": { "$ref": "#/$defs/texts" }
+        "startDate": { "$ref": "#/$defs/date" }, "completionDate": { "$ref": "#/$defs/date" }, "coursework": { "$ref": "#/$defs/texts" },
+        "summaryVariants": { "$ref": "#/$defs/variants" }
       }
     },
     "credential": {
@@ -142,6 +143,7 @@
       "properties": {
         "name": { "$ref": "#/$defs/text" }, "issuer": { "$ref": "#/$defs/text" },
         "type": { "enum": ["certification", "course-completion", "coursework", "training"] }, "description": { "$ref": "#/$defs/text" },
+        "summaryVariants": { "$ref": "#/$defs/variants" },
         "startDate": { "$ref": "#/$defs/date" }, "completionDate": { "$ref": "#/$defs/date" },
         "issuedDate": { "$ref": "#/$defs/date" }, "receivedDate": { "$ref": "#/$defs/date" }, "ceu": { "type": "number", "minimum": 0 }
       }

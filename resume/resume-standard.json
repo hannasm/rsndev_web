@@ -25,13 +25,13 @@
     "targetPages": 2,
     "fontFamily": "Arial",
     "fontSizePt": 11,
-    "marginInches": 0.6
+    "marginInches": 0.5
   },
   "sections": [
     {
       "id": "summary",
       "title": "Professional summary",
-      "text": "Hands-on software engineer and technical leader with approximately 20 years of experience, primarily in C# and .NET. Builds and modernizes business-critical systems, solves production performance and reliability problems, and helps engineers work effectively through reusable platforms, mentoring, and practical architectural guidance.",
+      "text": "Hands-on software engineer and technical lead with 17+ years in C# and .NET. Designs distributed systems, leads platform modernization, and builds tools that help teams deploy and support software in production.",
       "items": [],
       "pageBreakBefore": false
     },
@@ -54,6 +54,14 @@
             "development"
           ],
           "emphasized": true
+        },
+        {
+          "id": "skill-aspnet-core",
+          "name": "ASP.NET Core",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
         },
         {
           "id": "skill-powershell",
@@ -111,7 +119,7 @@
             "development"
           ],
           "emphasized": false,
-          "description": "AI/data-science and Panda3D game-development coursework."
+          "description": "Applied AI and data science coursework."
         },
         {
           "id": "skill-architecture",
@@ -187,14 +195,6 @@
           "emphasized": false
         },
         {
-          "id": "skill-windows-server",
-          "name": "Windows Server",
-          "groups": [
-            "systems"
-          ],
-          "emphasized": false
-        },
-        {
           "id": "skill-azure",
           "name": "Microsoft Azure",
           "groups": [
@@ -203,16 +203,49 @@
           "emphasized": false
         },
         {
-          "id": "skill-codex",
-          "name": "OpenAI Codex",
+          "id": "skill-azure-devops",
+          "name": "Azure DevOps",
           "groups": [
             "development"
           ],
           "emphasized": false
         },
         {
-          "id": "skill-gemini",
-          "name": "Google Gemini",
+          "id": "skill-docker",
+          "name": "Docker",
+          "groups": [
+            "systems"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-git",
+          "name": "Git",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-ai-augmented-engineering",
+          "name": "AI Augmented Engineering",
+          "groups": [
+            "development",
+            "systems"
+          ],
+          "emphasized": true
+        },
+        {
+          "id": "skill-copilot",
+          "name": "GitHub Copilot",
+          "groups": [
+            "development"
+          ],
+          "emphasized": false
+        },
+        {
+          "id": "skill-codex",
+          "name": "OpenAI Codex",
           "groups": [
             "development"
           ],
@@ -235,12 +268,11 @@
           "notes": [
             "Callibrity acquired by CGI in Sep 2026."
           ],
-          "summary": "Feature development, modernization, and enterprise application support for a portfolio of more than 30 banking applications across multiple lines of business.",
+          "summary": "Develop and modernize enterprise applications with C#, SQL Server, and Azure.",
           "responsibilities": [
-            "Elicit and analyze requirements with business and technical stakeholders.",
-            "Collaborate across business units to develop and modernize applications."
+            "Work with business and engineering teams to define requirements, review code, and test changes."
           ],
-          "technicalScope": "Microsoft/.NET applications, web interfaces, SQL Server, Azure, infrastructure as code, and CI/CD.",
+          "technicalScope": ".NET, web applications, SQL Server, Azure, infrastructure as code, and CI/CD.",
           "accomplishments": []
         },
         {
@@ -251,41 +283,47 @@
           "current": false,
           "organizationName": "Epsilon",
           "notes": [],
-          "summary": "Developed into broad technical ownership and primary technical escalation for the Walgreens loyalty platform, supporting nationwide retail transactions, points calculation, balances, and redemptions.",
+          "summary": "Led technical delivery for a national retail loyalty platform, from load testing and launch through ongoing production support.",
           "responsibilities": [
-            "Developed and maintained core services, resolved difficult production issues, and helped maintain the platform\u0027s technical integrity.",
-            "Translated business requirements into implementation plans with technical management, business analysts, project managers, QA, DBAs, and other teams.",
-            "Made major technical decisions collaboratively with the technical manager."
+            "Shared delivery planning for five to seven engineers and worked with analysts, QA, and database administrators on design and rollout."
           ],
-          "technicalScope": "Highly concurrent C#/.NET services, Oracle, Windows Server, enterprise service bus integrations, and on-premises and cloud deployments.",
+          "technicalScope": "C#, .NET, ASP.NET Core, Oracle, messaging, REST and SOAP APIs, and cloud deployments.",
           "accomplishments": [
             {
               "id": "accomplishment-platform-scale",
-              "text": "Helped operate and evolve a business-critical loyalty platform serving approximately 100 million members, processing approximately 20 million API calls per day with peaks around 600 requests per second, and using an approximately 50 TB database."
+              "text": "Supported a distributed platform processing millions of API requests per day. Led production troubleshooting and worked with client engineering teams to resolve integration issues."
+            },
+            {
+              "id": "accomplishment-modernization-roadmap",
+              "text": "Planned a phased migration from .NET Framework to .NET 8 for a codebase exceeding one million lines. Presented a roadmap that let feature work continue during the transition."
             },
             {
               "id": "accomplishment-rules-engine",
-              "text": "Independently designed and implemented an immutable, in-memory rules engine with composable pipelines to compare candidate rewards. Trained approximately three developers; the engine was adopted by at least three other client delivery teams on high-profile loyalty projects."
+              "text": "Designed an in-memory rules engine to select the best eligible reward. At least three other delivery teams adopted it."
             },
             {
               "id": "accomplishment-linq-provider",
-              "text": "Developed a custom LINQ-to-Oracle provider as a personal project, presented it to leadership, and helped secure adoption for a high-profile client project; trained approximately five or six developers over subsequent years."
+              "text": "Built a custom LINQ-to-Oracle provider, secured support for its use in production, and trained developers to use it."
             },
             {
               "id": "accomplishment-deployment",
-              "text": "Designed and maintained infrastructure-as-code tooling using version-controlled XML and PowerShell across approximately 100 bare-metal servers, automating server configuration, patching, dependencies, and zero-downtime rolling deployments for eight applications; adapted for AWS and Azure."
+              "text": "Automated rolling deployments and patching for eight applications with PowerShell. Adapted the tools for AWS and Azure."
             },
             {
               "id": "accomplishment-monitoring",
-              "text": "Built real-time monitoring with Windows ETW, performance counters, custom services, and dashboards; integrated HdrHistogram.NET to expose performance distributions and guide stability improvements."
+              "text": "Built monitoring dashboards with ETW and performance counters. Used latency distributions to identify bottlenecks."
             },
             {
               "id": "accomplishment-gateway",
-              "text": "Developed a custom API gateway and performance-aware load-balancing approach that detected backend performance issues and outages and adapted traffic handling as integrations evolved from SOAP toward REST."
+              "text": "Built an API gateway that used response times and outstanding request counts to route traffic away from slow servers."
+            },
+            {
+              "id": "accomplishment-backend-escalation",
+              "text": "Diagnosed memory leaks from process dumps and worked with Microsoft on two crash investigations that led to .NET runtime fixes."
             },
             {
               "id": "accomplishment-mentoring",
-              "text": "Provided technical guidance and mentoring to approximately 20 people over time, onboarded developers, and enabled other teams to adopt reusable components."
+              "text": "Served as primary code reviewer and mentored about 20 colleagues, including engineers leading database migrations and API integrations."
             }
           ]
         },
@@ -297,7 +335,7 @@
           "current": false,
           "organizationName": "Standard Register",
           "notes": [],
-          "summary": "Built ASP.NET applications for high-volume personalization; collaborated on Exstream integration.",
+          "summary": "Built ASP.NET applications for high-volume personalization and helped integrate Exstream.",
           "responsibilities": [],
           "technicalScope": "C#, .NET, ASP.NET, and web development.",
           "accomplishments": []
@@ -327,13 +365,25 @@
         {
           "id": "project-mqtt-contributions",
           "heading": "MQTT.NET open-source contributions",
-          "summary": "Upstream contributions associated with the platform messaging migration.",
+          "summary": "Migrated a messaging layer from MSMQ to MQTT.NET.",
           "accomplishments": [
             {
               "id": "accomplishment-mqtt-upstream",
-              "text": "Contributed multiple upstream pull requests to MQTT.NET, including support for live certificate rotation without outages and improved handling of abandoned clients and messages."
+              "text": "Contributed changes for live certificate rotation and improved handling of disconnected clients and abandoned messages."
             }
           ]
+        },
+        {
+          "id": "project-kubernetes-ci",
+          "heading": "KubeQueue — personal Kubernetes CI system",
+          "summary": "Built a .NET 10 service that starts Tekton jobs on Kubernetes. Verified that failed tests or Trivy vulnerability findings block Docker image publication.",
+          "accomplishments": []
+        },
+        {
+          "id": "project-rag-presentations",
+          "heading": "Vectral — embedding evaluation and RAG experimentation",
+          "summary": "Built a TypeScript application to compare retrieval quality and latency across embedding models. Taught colleagues to evaluate search results against their own examples.",
+          "accomplishments": []
         }
       ],
       "pageBreakBefore": false
@@ -360,7 +410,7 @@
           "id": "credential-mit-ai",
           "heading": "Applied AI and Data Science Program",
           "subtitle": "MIT Professional Education",
-          "summary": "Completed coursework in applied AI and data science, including recent Python experience.",
+          "summary": "Trained and evaluated image classifiers in Python, including convolutional neural networks and transformers.",
           "notes": [
             "Course completion · 16 CEUs"
           ],

@@ -5,7 +5,10 @@ Commands below run from the repository root using PowerShell 7.4 or newer.
 ## Layout and ownership
 
 - `resume.html` at the repository root: generated public entry document.
-- `resume/data/resume.json`: the single authored source of facts.
+- `resume/data/resume.json`: reviewed public facts for the standard résumé.
+- `resume/.private-resume/data/resume.json`: ignored master for applications,
+  additional facts, assessments, and wording variants. The public build works
+  on a clean checkout without this file.
 - `resume/data/profiles/standard.json`: selections and presentation settings.
 - `resume/templates/`: authored standard HTML and print styling.
 - `resume/scripts/`: builders, validators, export helpers, and regression checks.
@@ -17,7 +20,7 @@ Commands below run from the repository root using PowerShell 7.4 or newer.
 - `resume/sean_hanna_resume_full.pdf` and `.docx`: public generated downloads.
 - `resume/.resume-preview/`: ignored standard browser QA artifacts; Nginx creates no snapshots.
 - `resume/.private-resume/example/`: ignored confidential template, profile, references,
-  renderer, and outputs. The private profile selects the same canonical facts.
+  renderer, and outputs. Private profiles use the private master when installed.
 
 The builder writes the actual resume HTML at the site root, referencing assets
 under `resume/`. The generated alias and cover document use relative assets in
@@ -96,6 +99,22 @@ PDF processing uses locally vendored pdf-lib in the PowerShell/Chromium export
 session. It does not load during ordinary site browsing. No Node.js is required.
 Embedding is not a verified integration with any applicant tracking system.
 
+## Private applications
+
+Edit the private master first for new experience or tailored wording. Keep the
+profile and its outputs under `resume/.private-resume/`. The standard renderer
+selects the private master automatically for a profile in this directory.
+
+```powershell
+$application = 'resume/.private-resume/applications/example'
+./resume/scripts/Build-Resume.ps1 -ProfilePath "$application/profile.json" -OutputDirectory "$application/resume"
+```
+
+Promote selected facts to the public source by hand after reviewing the wording.
+Use the same record IDs for shared facts. Update the public profile when adding
+or removing records. Changes to one file never silently update the other.
+Back up the ignored data directory separately from application packages.
+
 ## Confidential package
 
 The `example` path below is illustrative; replace it with your installed package.
@@ -123,9 +142,8 @@ Each package defines its own validation and publication checks. Use `-Draft` for
 content; otherwise incomplete selections/assessments fail before rendering.
 Private templates and source are in the read-only Nginx repository mount; all
 preview/server configurations block `resume/.private-resume/`, `data/`, `templates/`,
-`scripts/`, and `docs/` under `resume/`. If future facts are confidential, keep the
-entire canonical file private and give both builders the same `-DataPath`, reviewing
-public selections before publishing; do not create a second authored facts file.
+`scripts/`, and `docs/` under `resume/`. For distribution, copy only the public site
+files. Keep private source data and packages outside the deployed tree.
 
 See [editing conventions](data/README.md), [architecture](docs/resume-architecture.md),
 and the [data-quality report](docs/resume-data-quality.md).

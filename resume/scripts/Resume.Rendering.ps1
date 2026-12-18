@@ -65,9 +65,10 @@ function Resolve-ResumeDocument($Data, $Profile) {
             [ordered]@{ id = $id; text = $statement }
         }
     }
-    function Get-SelectedSummary($Record) {
+    function Get-SelectedSummary($Record, [string] $Fallback = '') {
         if ($Profile.wording.summaries.Contains($Record.id)) { return $Record.summaryVariants[$Profile.wording.summaries[$Record.id]] }
-        return $Record.summary
+        if ($Record.Contains('summary')) { return $Record.summary }
+        return $Fallback
     }
 
     $sectionTitles = @{
@@ -131,7 +132,7 @@ function Resolve-ResumeDocument($Data, $Profile) {
                     $items.Add(@(Get-AccomplishmentItems 'accomplishments' | Where-Object { $_.id -ceq $id })[0])
                 }
                 'projects' {
-                    $item = [ordered]@{ id = $id; heading = $record.name; summary = $record.description; accomplishments = @(Get-AccomplishmentItems $id) }
+                    $item = [ordered]@{ id = $id; heading = $record.name; summary = (Get-SelectedSummary $record $record.description); accomplishments = @(Get-AccomplishmentItems $id) }
                     if ($record.Contains('url')) { $item.url = $record.url }
                     if ($record.Contains('dates')) { $item.dateLabel = Format-ResumeRange $record.dates }
                     $items.Add($item)
@@ -139,14 +140,14 @@ function Resolve-ResumeDocument($Data, $Profile) {
                 'education' {
                     $items.Add([ordered]@{
                         id = $id; heading = "$($record.degree) in $($record.field)"; subtitle = $record.institution
-                        dateLabel = (Format-ResumeDate $record.completionDate); summary = $(if ($record.coursework.Count) { 'Relevant coursework: ' + ($record.coursework -join ', ') + '.' } else { '' })
+                        dateLabel = (Format-ResumeDate $record.completionDate); summary = (Get-SelectedSummary $record $(if ($record.coursework.Count) { 'Relevant coursework: ' + ($record.coursework -join ', ') + '.' } else { '' }))
                     })
                 }
                 'credentials' {
                     $typeNames = @{ 'course-completion' = 'Course completion'; coursework = 'Coursework'; training = 'Training'; certification = 'Certification' }
                     $notes = @($typeNames[$record.type])
                     if ($record.Contains('ceu')) { $notes += "$($record.ceu) CEUs" }
-                    $item = [ordered]@{ id = $id; heading = $record.name; subtitle = $record.issuer; summary = $record.description; notes = @($notes -join ' · ') }
+                    $item = [ordered]@{ id = $id; heading = $record.name; subtitle = $record.issuer; summary = (Get-SelectedSummary $record $record.description); notes = @($notes -join ' · ') }
                     if ($record.Contains('completionDate')) { $item.dateLabel = 'Completed ' + (Format-ResumeDate $record.completionDate) }
                     $item.credentialCategory = $typeNames[$record.type]
                     $items.Add($item)
